@@ -83,6 +83,13 @@ th{font-weight:600;color:var(--soft);font-size:14px}
 .vid i{flex:none;width:40px;height:28px;border-radius:7px;background:#d62b2b;position:relative}
 .vid i::after{content:"";position:absolute;left:16px;top:8px;border-left:11px solid #fff;border-block:6px solid transparent}
 .vid small{display:block;color:var(--soft);font-size:13px}
+.vid.done i{background:#23895a}.vid .w{color:#23895a;font-weight:700}
+#ytm{position:fixed;inset:0;z-index:50;background:rgba(15,23,35,.72);display:grid;place-items:center;padding:16px}#ytm[hidden]{display:none}
+.ytbox{width:min(960px,100%);background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.ythead{display:flex;gap:12px;align-items:center;padding:10px 12px 10px 18px;font-weight:600}.ythead span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#ytx{flex:none;width:40px;height:40px;border:0;border-radius:10px;background:var(--tint);font-size:18px;cursor:pointer}
+.ytframe{position:relative;aspect-ratio:16/9;background:#000}.ytframe>*{position:absolute;inset:0;width:100%;height:100%;border:0}
+.ytbar{display:flex;gap:12px;align-items:center;padding:12px 18px;font-size:14px;color:var(--soft)}.ytbar .meter{flex:0 0 160px;height:8px;background:var(--line,#e3e8ee);border-radius:99px;overflow:hidden}.ytbar .meter i{display:block;height:100%;width:0;background:#23895a;transition:width .3s}
 .more{font-size:15px;color:var(--soft);min-height:40px;display:inline-flex;align-items:center}
 .toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .mt{margin:0 0 16px}.toc a[aria-current]{background:var(--c,var(--ink));color:var(--bg);border-color:var(--c,var(--ink))}
@@ -940,7 +947,7 @@ const LISTS = {
 };
 const QSUF = {math:" ม.4", python:" python ภาษาไทย", tpat3:" TPAT3 ฟิสิกส์", tgat:" TGAT"};
 const yt = id => id.startsWith("list=") ? `https://www.youtube.com/playlist?${id}` : `https://www.youtube.com/watch?v=${id}`;
-const vids = (k,m,i,t) => `<div class="vids"><h4>คลิปสอนบทนี้</h4>${(VID[`${k}${m}-${i}`]||[]).map(([n,id])=>`<a class="vid" href="${yt(id)}" target="_blank" rel="noopener"><i></i><span>${n}<small>${id.startsWith("list=")?"เพลย์ลิสต์ YouTube":"YouTube"}</small></span></a>`).join("")}<a class="more" href="https://www.youtube.com/results?search_query=${encodeURIComponent(t+QSUF[k])}" target="_blank" rel="noopener">ค้นคลิปเรื่องนี้เพิ่มบน YouTube</a></div>`;
+const vids = (k,m,i,t) => `<div class="vids"><h4>คลิปสอนบทนี้</h4>${(VID[`${k}${m}-${i}`]||[]).map(([n,id])=>`<a class="vid" href="${yt(id)}"${id.startsWith("list=")?"":` data-yt="${id}"`} target="_blank" rel="noopener"><i></i><span>${n}<small>${id.startsWith("list=")?"เพลย์ลิสต์ YouTube":"YouTube"}</small></span></a>`).join("")}<a class="more" href="https://www.youtube.com/results?search_query=${encodeURIComponent(t+QSUF[k])}" target="_blank" rel="noopener">ค้นคลิปเรื่องนี้เพิ่มบน YouTube</a></div>`;
 
 const checks = {
  1:[["math","อ่านบท 1.1–1.3 ครบ"],["math","ทำแบบฝึก 16 ข้อ ถูกอย่างน้อย 12 ข้อ"],
@@ -962,7 +969,7 @@ let st = {};
 try { st = JSON.parse(localStorage.getItem("cedt-plan-v1")) || {}; } catch(e) {}
 /* เก็บในบัญชี (db) ด้วย เปิดจากเครื่องไหนก็เห็น ถ้าเข้าไม่ถึงจะใช้สำเนาในเบราว์เซอร์นี้ */
 let dbRef = null, syncT = 0, busy = false, again = false, lastSent = "";
-const snapOf = () => JSON.stringify({ex:st.ex||{},ck:st.ck||{},qb:st.qb||{},mc:st.mc||{},cur:st.cur??null,month:st.month??null});
+const snapOf = () => JSON.stringify({ex:st.ex||{},ck:st.ck||{},qb:st.qb||{},mc:st.mc||{},vw:st.vw||{},cur:st.cur??null,month:st.month??null});
 const push = async () => {
   syncT = 0;
   if (!dbRef) return;
@@ -974,7 +981,7 @@ const push = async () => {
   if (again) { again = false; push(); }
 };
 const save = () => { try { localStorage.setItem("cedt-plan-v1", JSON.stringify(st)); } catch(e) {} if (dbRef) { clearTimeout(syncT); syncT = setTimeout(push, 600); } };
-st.ex = st.ex || {}; st.ck = st.ck || {}; st.mc = st.mc || {};
+st.ex = st.ex || {}; st.ck = st.ck || {}; st.mc = st.mc || {}; st.vw = st.vw || {};
 const exKey = (k,m,i) => m === 1 ? `${k}-${i}` : `${k}-m${m}-${i}`;   // เดือน 1 ใช้คีย์เดิม
 /* ตัวเลือก ก ข ค ง ของแบบฝึกรายเดือน (ข้อมูลใน months/exmc.js) */
 const EXC = window.EXC || {}, exOpt = (k,m,i) => (EXC[`${k}-${m}`] || [])[i];
@@ -1306,6 +1313,65 @@ const route = () => {
   window.scrollTo(0,0);
 };
 addEventListener("hashchange", route);
+/* ---------- ดูคลิปในเว็บ: นับว่า "ดูครบ 100%" เมื่อเล่นจนจบจริงเท่านั้น ปิดก่อนจบหรือกรอข้ามไม่นับ ---------- */
+const paintVids = () => document.querySelectorAll("a.vid[data-yt]").forEach(a => {
+  const d = !!st.vw[a.dataset.yt]; a.classList.toggle("done", d);
+  a.querySelector("small").innerHTML = d ? `YouTube · <span class="w">✓ ดูครบ 100%</span>` : "YouTube · ดูในเว็บจนจบเพื่อนับว่าดูครบ";
+});
+document.body.insertAdjacentHTML("beforeend", `<div id="ytm" hidden role="dialog" aria-modal="true" aria-labelledby="ytt"><div class="ytbox"><div class="ythead"><span id="ytt"></span><button type="button" id="ytx" aria-label="ปิดคลิป">✕</button></div><div class="ytframe"><div id="ytp"></div></div><div class="ytbar"><div class="meter"><i id="ytbar"></i></div><span id="yts" aria-live="polite"></span></div></div></div>`);
+let ytApi = null, ytPl = null, ytCur = null, ytSeen = 0, ytLast = null, ytTick = null, ytBack = null;
+const loadYT = () => ytApi || (ytApi = new Promise((ok, no) => {
+  if (window.YT && YT.Player) return ok();
+  window.onYouTubeIframeAPIReady = ok;
+  const sc = document.createElement("script"); sc.src = "https://www.youtube.com/iframe_api"; sc.onerror = () => { ytApi = null; no(); };
+  document.head.appendChild(sc); setTimeout(() => { if (!(window.YT && YT.Player)) { ytApi = null; no(); } }, 8000);
+}));
+const ytStop = () => { clearInterval(ytTick); ytTick = null; ytLast = null; };
+const ytClose = () => {
+  ytStop(); if (ytPl) { try { ytPl.destroy(); } catch (e) {} ytPl = null; }
+  $("#ytm").hidden = true; ytCur = null; ytBack?.focus(); ytBack = null;
+};
+const ytShow = () => {
+  if (!ytPl || !ytPl.getDuration || st.vw[ytCur]) return;
+  const d = ytPl.getDuration() || 0, p = d ? Math.min(99, Math.floor(ytSeen / d * 100)) : 0;
+  $("#ytbar").style.width = p + "%"; $("#yts").textContent = `ดูไปแล้ว ${p}% · ดูจนจบถึงจะนับว่าดูครบ ปิดก่อนจบจะไม่นับ`;
+};
+const ytOpen = async (a) => {
+  const id = a.dataset.yt; ytBack = a; ytCur = id; ytSeen = 0; ytStop();
+  $("#ytt").textContent = a.querySelector("span").firstChild.textContent;
+  $("#ytbar").style.width = st.vw[id] ? "100%" : "0%";
+  $("#yts").textContent = st.vw[id] ? "✓ ดูครบ 100% แล้ว · ดูซ้ำได้" : "ดูจนจบถึงจะนับว่าดูครบ · ปิดก่อนจบหรือกรอข้ามจะไม่นับ";
+  $("#ytm").hidden = false; $("#ytx").focus();
+  try { await loadYT(); } catch (e) { ytClose(); window.open(a.href, "_blank", "noopener"); return; }
+  if (ytCur !== id) return;
+  const box = document.createElement("div"); box.id = "ytp"; $("#ytp").replaceWith(box);
+  ytPl = new YT.Player("ytp", { videoId: id, playerVars: { autoplay: 1, rel: 0, playsinline: 1 }, events: { onStateChange: e => {
+    if (e.data === YT.PlayerState.PLAYING && !ytTick) {
+      ytLast = ytPl.getCurrentTime();
+      ytTick = setInterval(() => {               // นับเฉพาะเวลาที่เล่นจริง: กระโดดเกิน 2.5 วิ (กรอข้าม) ไม่นับ
+        const t = ytPl.getCurrentTime();
+        if (ytLast !== null && t > ytLast && t - ytLast < 2.5) ytSeen += t - ytLast;
+        ytLast = t; ytShow();
+      }, 1000);
+    } else if (e.data !== YT.PlayerState.PLAYING) ytStop();
+    if (e.data === YT.PlayerState.ENDED && !st.vw[id]) {
+      const d = ytPl.getDuration() || 0;
+      if (d && ytSeen >= d * 0.9) {
+        st.vw[id] = 1; save(); paintVids();
+        $("#ytbar").style.width = "100%"; $("#yts").textContent = "✓ ดูครบ 100% บันทึกแล้ว";
+      } else $("#yts").textContent = `จบคลิปแล้ว แต่ดูจริงแค่ ${d ? Math.floor(ytSeen / d * 100) : 0}% (กรอข้ามไป) ยังไม่นับ`;
+    }
+  } } });
+};
+$("#ytx").addEventListener("click", ytClose);
+$("#ytm").addEventListener("click", e => { if (e.target.id === "ytm") ytClose(); });
+addEventListener("keydown", e => { if (e.key === "Escape" && !$("#ytm").hidden) ytClose(); });
+document.addEventListener("click", e => {
+  const a = e.target.closest("a.vid[data-yt]");
+  if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
+  e.preventDefault(); ytOpen(a);
+});
+paintVids();
 document.addEventListener("click", e => {
   const a = e.target.closest("[data-jump]"); if (!a) return;
   e.preventDefault(); document.getElementById(a.dataset.jump)?.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
@@ -1320,14 +1386,14 @@ const refresh = () => {
   MS.forEach(m => keys.forEach(k => score(k,m)));
   document.querySelectorAll("[data-ck]").forEach(cb => { cb.checked = !!st.ck[cb.dataset.ck]; });
   document.querySelectorAll("[data-qb]").forEach(cb => { cb.checked = !!st.qb[cb.dataset.qb]; });
-  paintAll();
+  paintAll(); paintVids();
   if (shown("v-checklist")) ckCount(ckMonth());
   if (shown("v-bank")) { bkStat(); if ($("#bkHide").checked) bkList(); }
   if (shown("v-home")) { subjCards(); renderProg(); }
 };
-const norm = d => JSON.stringify({ex:d.ex||{},ck:d.ck||{},qb:d.qb||{},mc:d.mc||{},cur:d.cur??null,month:d.month??null});
+const norm = d => JSON.stringify({ex:d.ex||{},ck:d.ck||{},qb:d.qb||{},mc:d.mc||{},vw:d.vw||{},cur:d.cur??null,month:d.month??null});
 const merge = d => {
-  ["ex","ck","qb","mc"].forEach(k => { const r = d[k]; st[k] = Object.assign({}, st[k] || {}, r && typeof r === "object" ? r : {}); });
+  ["ex","ck","qb","mc","vw"].forEach(k => { const r = d[k]; st[k] = Object.assign({}, st[k] || {}, r && typeof r === "object" ? r : {}); });
   if (typeof d.cur === "number") st.cur = d.cur;
   if (typeof d.month === "number") st.month = d.month;
   try { localStorage.setItem("cedt-plan-v1", JSON.stringify(st)); } catch(e) {}
