@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>แผนเรียน CEDT จุฬา</title>
+<meta name="claude:search" content="เว็บเรียนแผน 1 ปีเพื่อเตรียมสอบเข้า CEDT จุฬา แบ่งเป็นหมวดคณิต Python TPAT3 และ TGAT มีแผนที่ 12 เดือนแบบเส้นรถไฟ ตารางเรียนรายสัปดาห์ บทเรียนรายเดือน แบบฝึกพร้อมปุ่มดูเฉลย คำศัพท์ฝึกจำ และเช็กลิสต์ที่ติ๊กได้ มีลิงก์คลิปสอนบน YouTube ทุกบท หน้าตาพื้นสีขาวกับสีน้ำเงินสบายตา เหมือนสมุดติวหรือคอร์สเรียนออนไลน์">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@500;700&family=IBM+Plex+Sans+Thai:wght@400;600&family=IBM+Plex+Mono&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+--bg:light-dark(#ffffff,#000000);--ink:light-dark(#1b2440,#f2f4f8);--soft:light-dark(#586079,#a8b0c0);
+--line:light-dark(#e1e7f2,#2a2d33);--card:light-dark(#fff,#111214);--tint:light-dark(#f2f6fd,#17181b);
+--pink:#2a5bd7;--hero:light-dark(#eaf1ff,#0b1630);--heroink:light-dark(#163a8a,#dfe8ff);
+--math:#7b4fd6;--py:#1e88d4;--tp:#c27c0e;--tg:#23895a;--code:light-dark(#f3f2ef,#111113)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "IBM Plex Sans Thai",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Anuphan,"IBM Plex Sans Thai",sans-serif;line-height:1.15;margin:0}
+h1{font-size:clamp(32px,6vw,52px);font-weight:700}
+h2{font-size:clamp(26px,4vw,36px);font-weight:700}
+h3{font-size:21px;font-weight:700;margin-bottom:8px}
+a{color:inherit}
+p{margin:0 0 12px}
+ul,ol{margin:0 0 12px;padding-inline-start:22px}
+li{margin-bottom:4px}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding:8px max(5vw,16px);scrollbar-width:none}
+nav a{flex:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px;color:var(--soft)}
+nav a i{width:10px;height:10px;border-radius:50%;background:var(--c,var(--ink))}
+nav a:hover{background:var(--tint);color:var(--ink)}
+nav a[aria-current=page]{background:var(--pink);color:#fff}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--py);outline-offset:2px}
+/* hero */
+.hero{background:var(--hero);color:var(--heroink)}
+.hero p.lead{font-size:18px;max-width:62ch;margin-top:14px}
+.metro{margin-top:28px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));position:relative}
+.metro::before{content:"";position:absolute;left:4%;right:4%;top:22px;height:8px;border-radius:8px;background:var(--heroink);opacity:.9}
+.stn{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:0 0 4px;min-height:44px}
+.stn b{width:52px;height:52px;max-width:100%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:var(--hero);border:5px solid var(--heroink);font-family:Anuphan,sans-serif;font-size:19px}
+.stn small{font-size:13px;opacity:.85}
+.stn[aria-pressed=true] b{background:var(--heroink);color:var(--hero);transform:scale(1.12)}
+.month{margin-top:20px;background:var(--bg);color:var(--ink);border-radius:18px;padding:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.month h3{grid-column:1/-1;margin:0}
+.mcell{border-radius:12px;padding:12px 14px;background:var(--tint);border-top:6px solid var(--c)}
+.mcell span{display:block;font-weight:600;font-size:14px;color:var(--soft)}
+.month .note{grid-column:1/-1;font-size:14px;color:var(--soft);margin:0}
+.month .go{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--pink);background:var(--pink);color:#fff;font:600 15px "IBM Plex Sans Thai",sans-serif;text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink)}
+@media(max-width:700px){.metro{grid-template-columns:repeat(6,minmax(0,1fr));row-gap:14px}.metro::before{display:none}.stn b{width:44px;height:44px;font-size:17px}}
+/* overview */
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(20px,4vw,48px)}
+.hours{display:flex;height:46px;border-radius:12px;overflow:hidden;margin:14px 0 10px}
+.hours div{background:var(--c);color:#fff;display:grid;place-items:center;font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px;margin-bottom:14px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--c);margin-inline-end:6px;vertical-align:-1px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:start;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--soft);font-size:14px}
+.chip{display:inline-block;padding:2px 10px;border-radius:999px;font-size:14px;font-weight:600;background:color-mix(in srgb,var(--c) 18%,transparent);border:1px solid color-mix(in srgb,var(--c) 55%,transparent)}
+.steps{list-style:none;padding:0;counter-reset:s;display:grid;gap:10px}
+.steps li{counter-increment:s;display:flex;gap:12px;align-items:flex-start;margin:0}
+.steps li::before{content:counter(s);flex:none;width:32px;height:32px;border-radius:50%;background:var(--pink);color:#fff;display:grid;place-items:center;font-weight:700}
+.warn{font-size:14px;color:var(--soft)}
+/* subject view */
+.view[hidden]{display:none}
+.shead{background:color-mix(in srgb,var(--c) 13%,var(--bg));color:var(--ink)}
+.shead p{max-width:66ch;font-size:17px;margin-top:10px}
+.shead .tag{display:inline-block;font-weight:600;font-size:15px;margin-bottom:8px;color:var(--c)}
+.tp .shead .tag{color:light-dark(#8a5800,#f0b44a)}
+.plist{margin:12px 0 0}.plist a{font-weight:600}
+.vids{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);display:grid;gap:8px}
+.vids h4{margin:0;font:700 16px Anuphan,sans-serif}
+.vid{display:flex;gap:12px;align-items:center;min-height:52px;padding:8px 12px;border-radius:12px;background:var(--tint);text-decoration:none}
+.vid:hover{outline:2px solid var(--c)}
+.vid i{flex:none;width:40px;height:28px;border-radius:7px;background:#d62b2b;position:relative}
+.vid i::after{content:"";position:absolute;left:16px;top:8px;border-left:11px solid #fff;border-block:6px solid transparent}
+.vid small{display:block;color:var(--soft);font-size:13px}
+.more{font-size:15px;color:var(--soft);min-height:40px;display:inline-flex;align-items:center}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.mt{margin:0 0 16px}.toc a[aria-current]{background:var(--c,var(--ink));color:var(--bg);border-color:var(--c,var(--ink))}
+.tp .toc a[aria-current]{color:#1d1418}
+.toc a{min-height:40px;display:inline-flex;align-items:center;padding:0 14px;border-radius:999px;border:2px solid currentColor;text-decoration:none;font-weight:600;font-size:15px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;max-width:860px;margin:0 auto}
+.lesson{border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,28px);background:var(--card)}
+.lesson .no{display:inline-block;font:700 14px Anuphan,sans-serif;color:var(--c);margin-bottom:4px}
+.formula{background:var(--tint);border-radius:12px;padding:12px 16px;margin:0 0 12px;font:500 16px "IBM Plex Mono",monospace;overflow-x:auto}
+.formula div{white-space:nowrap;padding:3px 0}
+.tip{border-radius:12px;padding:12px 16px;background:color-mix(in srgb,var(--c) 12%,var(--bg));margin:0}
+.tip b{color:var(--c)}
+.shead.dk + * .tip b, .tp .tip b{color:light-dark(#9a6800,#ffc640)}
+.codebox{position:relative;margin:0 0 12px}
+pre{background:var(--code);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:0;font:14.5px/1.6 "IBM Plex Mono",monospace;overflow-x:auto}
+.copy{position:absolute;top:6px;right:6px;min-height:36px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 13px "IBM Plex Sans Thai",sans-serif;cursor:pointer}
+code{font-family:"IBM Plex Mono",monospace;font-size:.92em;background:var(--code);padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
+pre code{padding:0;background:none;font-size:inherit;overflow-wrap:normal}
+/* exercises */
+.ex{border-radius:18px;padding:clamp(18px,3vw,28px);background:var(--tint)}
+.score{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:8px 0 16px}
+.meter{flex:1 1 200px;height:12px;border-radius:12px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--c);width:0;transition:width .3s}
+.score b{font:700 22px Anuphan,sans-serif}
+.yr{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;margin:16px 0 8px}
+.yr .meter{height:22px;flex:1 1 260px}
+.yr .meter i{background:linear-gradient(90deg,#2a5bd7,#22a6d9)}
+.mprog{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:8px 24px}
+.mprog a{display:grid;grid-template-columns:8.2em 1fr 3.2em;align-items:center;gap:12px;min-height:44px;padding:4px 10px;border-radius:12px;text-decoration:none;color:inherit}
+.mprog a:hover{background:var(--tint)}
+.mprog .meter{height:12px}
+.mprog .meter i{background:var(--pink)}
+.mprog b{font:700 17px Anuphan,sans-serif;text-align:end}
+.mprog a.done b{color:#23895a}.mprog a.done .meter i{background:#23895a}
+.ckprog{display:grid;gap:12px;margin:0 0 20px}
+.bkfilter{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-bottom:18px}
+.bkfilter select{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;padding:0 10px;max-width:70vw}
+.bk .meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.lv{display:inline-block;padding:1px 10px;border-radius:999px;font-size:13px;font-weight:700}
+.lv1{background:light-dark(#dff3e8,#1d3a2b);color:light-dark(#1d6b45,#8fd9b2)}
+.lv2{background:light-dark(#fdf0d8,#3d3018);color:light-dark(#8a5a00,#f0c56b)}
+.lv3{background:light-dark(#fbe1e6,#45202a);color:light-dark(#a3274a,#f29bb3)}
+.bk .src{font-size:13px;color:var(--soft)}
+.mc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:8px;margin:10px 0 2px;padding-inline-start:38px}
+.mc button{display:flex;gap:8px;align-items:flex-start;text-align:start;min-height:44px;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+.mc button:hover:not(:disabled){border-color:var(--c)}
+.mc button b{color:var(--c);flex:none}
+.mc button span{white-space:pre-wrap;overflow-wrap:anywhere}
+.mc.code span{font-family:ui-monospace,Consolas,monospace;font-size:14px}
+.mc-p{margin:10px 0 0;padding-inline-start:38px;font-weight:700;color:var(--c)}
+@media(max-width:600px){.mc-p{padding-inline-start:0}}
+.mc button:disabled{cursor:default}
+.mc .right{border-color:#23895a;background:light-dark(#dff3e8,#1d3a2b)}
+.mc .wrong{border-color:#d64545;background:light-dark(#fbe1e6,#45202a)}
+.mc-res{padding-inline-start:38px;font-weight:700;margin:4px 0 0;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.retry{min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 14px "IBM Plex Sans Thai",sans-serif;cursor:pointer}
+.retry:hover{border-color:var(--c)}
+.ans-h{font-weight:700;color:var(--c);margin:0 0 4px}
+.how{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.how p:last-child{margin:0}
+@media(max-width:600px){.mc,.mc-res{padding-inline-start:0}}
+.ckprog div{display:grid;grid-template-columns:9em 1fr 3.2em;align-items:center;gap:12px}
+.ckprog .meter i{background:var(--pink)}
+.ckprog b{font:700 17px Anuphan,sans-serif;text-align:end}
+.qs{list-style:none;padding:0;margin:0;display:grid;gap:10px;counter-reset:q}
+.qs>li{counter-increment:q;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px 10px;margin:0}
+.qs>li .q{display:flex;gap:10px}
+.qs>li .q>span{flex:1;min-width:0}
+.codebox pre{padding-right:88px}
+.qs>li .q::before{content:counter(q);flex:none;width:28px;height:28px;border-radius:8px;background:var(--c);color:#fff;font-weight:700;font-size:14px;display:grid;place-items:center;margin-top:1px}
+.dk-c .qs>li .q::before,.dk-c .steps li::before{color:#1d1418}
+.qrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:6px;padding-inline-start:38px}
+details{flex:1 1 100%}
+summary{display:inline-flex;align-items:center;min-height:40px;cursor:pointer;font-weight:600;color:var(--c);list-style:none}
+.tp summary{color:light-dark(#9a6800,#ffc640)}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"▸";margin-inline-end:6px;transition:transform .2s}
+details[open] summary::before{transform:rotate(90deg)}
+.ans{border-inline-start:4px solid var(--c);padding:6px 0 6px 12px;margin:4px 0 6px}
+.ans pre{margin-top:4px}
+label.ok{display:inline-flex;align-items:center;gap:8px;min-height:40px;cursor:pointer;font-size:15px;color:var(--soft)}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--c);margin:0;cursor:pointer}
+label.ok:has(input:checked){color:var(--ink);font-weight:600}
+.proj{border:2px dashed var(--c);border-radius:18px;padding:clamp(18px,3vw,28px)}
+/* vocab */
+.vocab{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:12px 0}
+.vocab button{min-height:64px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);padding:8px 12px;text-align:start;cursor:pointer;font:inherit}
+.vocab button b{display:block;font-family:"IBM Plex Sans",sans-serif;font-size:16px}
+.vocab button span{font-size:14px;color:var(--soft)}
+.vocab.quiz button:not(.show) span{visibility:hidden}
+/* checklist */
+.checks{list-style:none;padding:0;display:grid;gap:8px}
+.checks li{margin:0}
+.checks label{display:flex;gap:12px;align-items:center;min-height:52px;padding:8px 16px;border-radius:14px;border:1px solid var(--line);background:var(--card);cursor:pointer}
+.checks label:has(input:checked){background:var(--tint);text-decoration:line-through;color:var(--soft)}
+.checks .chip{text-decoration:none}
+.big{font:700 clamp(44px,8vw,72px)/1 Anuphan,sans-serif;color:var(--pink)}
+.links{list-style:none;padding:0;display:grid;gap:10px}
+.links a{display:block;padding:12px 16px;border-radius:14px;border:1px solid var(--line);text-decoration:none;background:var(--card)}
+.links a:hover{border-color:var(--pink)}
+.links small{display:block;color:var(--soft);font-size:14px}
+footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft);font-size:13px}.stack td:empty{display:none}.qrow{padding-inline-start:0}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<nav aria-label="หมวด"><div style="display:flex;align-items:center;max-width:1180px;margin:0 auto"><div class="wrap" id="nav" style="flex:1;margin:0"></div><button type="button" id="themeBtn" aria-pressed="false" aria-label="สลับพื้นหลังขาวหรือดำ" style="flex:none;min-height:44px;min-width:44px;margin-inline-end:max(5vw,16px);padding:0 14px;border-radius:999px;border:2px solid var(--pink);background:var(--bg);color:var(--ink);font:600 15px 'IBM Plex Sans Thai',sans-serif;cursor:pointer;white-space:nowrap">◐ พื้นดำ</button></div></nav>
+<script>(function(){var r=document.documentElement,b=document.getElementById('themeBtn'),t='light';function s(){r.setAttribute('data-theme',t);b.setAttribute('aria-pressed',t==='dark'?'true':'false');b.textContent=t==='dark'?'◐ พื้นขาว':'◐ พื้นดำ'}try{t=localStorage.getItem('cedt-bg')==='dark'?'dark':'light'}catch(e){}s();b.addEventListener('click',function(){t=t==='dark'?'light':'dark';s();try{localStorage.setItem('cedt-bg',t)}catch(e){}})})()</script>
+
+<main>
+<!-- ============ หน้าแรก ============ -->
+<section class="view" id="v-home">
+  <div class="band hero"><div class="wrap">
+    <h1>แผนเรียน 1 ปี สู่ CEDT จุฬา</h1>
+    <p class="lead">เรียนเนื้อหาหลัก 4 วิชาที่ใช้สอบเข้า CEDT ให้ครบใน 12 เดือน (ธ.ค. 2569 – ธ.ค. 2570) วันละประมาณ 3 ชั่วโมง แล้วใช้ช่วง ม.5 เทอม 2 ถึง ม.6 ฝึกข้อสอบเก่าและทำพอร์ต</p>
+    <div class="metro" id="metro" role="group" aria-label="เลือกเดือน"></div>
+    <div class="month" id="month" aria-live="polite"></div>
+  </div></div>
+
+  <div class="band"><div class="wrap">
+    <h2>ความคืบหน้าทั้งปี</h2>
+    <p style="margin-top:8px">นับจากแบบฝึกที่ติ๊ก “ทำถูก” และเช็กลิสต์ที่ติ๊กแล้ว ของทุกวิชา กดที่เดือนเพื่อไปเช็กลิสต์ของเดือนนั้น</p>
+    <div class="yr"><span class="big" id="yrPct">0%</span><div class="meter" role="progressbar" aria-label="ความคืบหน้ารวม 12 เดือน" aria-valuemin="0" aria-valuemax="100" id="yrMeter"><i id="yrBar"></i></div><span id="yrDetail"></span></div>
+    <ul class="mprog" id="mprog"></ul>
+  </div></div>
+
+  <div class="band"><div class="wrap grid2">
+    <div>
+      <h2>ตารางเรียนต่อสัปดาห์</h2>
+      <p style="margin-top:10px">รวม 19 ชั่วโมง แบ่งตามน้ำหนักคะแนนรอบ Admission ปี 70: A-Level คณิต 1 50% · TPAT3 30% · TGAT 20% ส่วน Python ใช้สร้างผลงานลงพอร์ตและเตรียมเรียนจริง</p>
+      <div class="hours" id="hours" aria-label="ชั่วโมงต่อสัปดาห์"></div>
+      <div class="legend" id="legend"></div>
+      <div class="scroll"><table id="week"><thead><tr><th>วัน</th><th>ชั่วโมงที่ 1</th><th>ชั่วโมงที่ 2</th><th>ชั่วโมงที่ 3</th></tr></thead><tbody></tbody></table></div>
+      <p class="warn" style="margin-top:10px">ถ้าวันไหนเหนื่อยมาก ตัดชั่วโมงที่ 3 ได้ แต่อย่าตัดคณิต</p>
+    </div>
+    <div>
+      <h2>วิธีเรียนแต่ละเดือน</h2>
+      <ol class="steps" style="margin-top:16px">
+        <li>อ่านบทเรียนของเดือนนั้นทีละหัวข้อ</li>
+        <li>ทำแบบฝึกโดยไม่เปิดเฉลย จดคำตอบลงสมุด</li>
+        <li>กด “ดูเฉลย” ทีละข้อเพื่อตรวจ แล้วติ๊ก “ทำถูก” ถ้าถูกไม่ถึง 70% ให้อ่านบทเรียนซ้ำแล้วทำใหม่</li>
+        <li>ติ๊กเช็กลิสต์ให้ครบ แล้วไปต่อเดือนถัดไป ดูเปอร์เซ็นต์ได้ที่หลอดความคืบหน้าด้านบน</li>
+      </ol>
+      <h3 style="margin-top:26px">เลือกวิชาที่จะเรียนวันนี้</h3>
+      <div id="subjCards" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:10px"></div>
+      <p class="warn" style="margin-top:14px">เกณฑ์ปีที่คุณสอบ (TCAS72) อาจเปลี่ยน ให้เช็กใหม่ทุกปีจากลิงก์ในหน้าเช็กลิสต์</p>
+    </div>
+  </div></div>
+</section>
+
+<!-- subject views are rendered by script -->
+<div id="subjects"></div>
+
+<!-- ============ เช็กลิสต์ ============ -->
+<section class="view" id="v-checklist" hidden>
+  <div class="band hero"><div class="wrap">
+    <div id="ckTabs"></div>
+    <h1 id="ckTitle">เช็กลิสต์</h1>
+    <p class="lead" id="ckLead"></p>
+  </div></div>
+  <div class="band"><div class="wrap grid2">
+    <div>
+      <p style="display:flex;align-items:baseline;gap:12px;margin-bottom:16px"><span class="big" id="ckCount">0/8</span><span>ข้อที่ทำเสร็จแล้ว</span></p>
+      <div class="ckprog" id="ckProg"></div>
+      <ul class="checks" id="checks"></ul>
+    </div>
+    <div>
+      <h2>แหล่งเรียนเพิ่ม</h2>
+      <ul class="links" style="margin-top:14px">
+        <li><a href="https://www.khanacademy.org">Khan Academy<small>คณิตและฟิสิกส์ฟรี มีแบบฝึกท้ายบท</small></a></li>
+        <li><a href="https://programming.in.th">programming.in.th<small>โจทย์เขียนโปรแกรมภาษาไทยพร้อมระบบตรวจ เริ่มใช้ได้ตั้งแต่เดือน 2</small></a></li>
+        <li><a href="https://www.mytcas.com">mytcas.com<small>ปฏิทิน TCAS และตัวอย่างข้อสอบจาก ทปอ.</small></a></li>
+        <li><span class="links-plain" style="display:block;padding:12px 16px;border-radius:14px;border:1px solid var(--line)">หนังสือเรียน สสวท. คณิตศาสตร์เพิ่มเติม ม.4–ม.6<small style="display:block;color:var(--soft);font-size:14px">เนื้อหาตรงกับ A-Level คณิต 1</small></span></li>
+      </ul>
+      <h3 style="margin-top:26px">แหล่งที่มาของเกณฑ์ CEDT</h3>
+      <ul class="links" style="margin-top:10px">
+        <li><a href="https://www.cp.eng.chula.ac.th/cedt-tcas3">TCAS3 Admission CEDT<small>ภาควิชาวิศวกรรมคอมพิวเตอร์ จุฬาฯ</small></a></li>
+        <li><a href="https://www.cp.eng.chula.ac.th/admission/cedt-tcas1">TCAS1 Portfolio CEDT</a></li>
+        <li><a href="https://www.cp.eng.chula.ac.th/academic/undergrad/cedt">หลักสูตร CEDT</a></li>
+      </ul>
+    </div>
+  </div></div>
+</section>
+
+<!-- ============ คลังโจทย์ ============ -->
+<section class="view" id="v-bank" hidden>
+  <div class="band hero"><div class="wrap">
+    <div class="toc mt" id="bkTabs"></div>
+    <h1 id="bkTitle">คลังโจทย์</h1>
+    <p class="lead">โจทย์ฝึกที่ Claude แต่งขึ้นเองตามบทเรียนทั้ง 12 เดือน (ไม่ใช่ข้อสอบจริง) เป็นแบบเลือกตอบ ก ข ค ง (กดเลือกแล้วรู้ผลทันที ตอบถูกจะติ๊กให้อัตโนมัติ) มีเฉลยทุกข้อ ระดับความยาก ง่าย · กลาง · ยาก ประเมินโดย Claude ข้อสอบจริงให้กดลิงก์ทางการด้านล่างไปทำที่ต้นทาง</p>
+    <div class="yr" style="margin-bottom:0"><span class="big" id="bkPct">0%</span><div class="meter"><i id="bkBar"></i></div><span id="bkCount"></span></div>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <div class="bkfilter" role="group" aria-label="ตัวกรองโจทย์">
+      <label>ระดับ <select id="bkLv"><option value="0">ทุกระดับ</option><option value="1">ง่าย</option><option value="2">กลาง</option><option value="3">ยาก</option></select></label>
+      <label>บท <select id="bkM"></select></label>
+      <label class="ok"><input type="checkbox" id="bkHide"> ซ่อนข้อที่ทำถูกแล้ว</label>
+      <button class="btn ghost" type="button" id="bkShuffle">สุ่มลำดับ</button>
+      <button class="btn ghost" type="button" id="bkReset">ทำใหม่ทั้งหน้า</button>
+      <span id="bkShown" aria-live="polite"></span>
+    </div>
+    <ol class="qs bk" id="bkList"></ol>
+    <p class="note" id="bkEmpty" hidden>ยังไม่มีโจทย์ตามตัวกรองนี้</p>
+    <h2 style="margin-top:40px">ข้อสอบจริงจากแหล่งทางการ</h2>
+    <p style="margin-top:8px">ข้อสอบจริงเป็นลิขสิทธิ์ของ ทปอ. จึงไม่ได้คัดลอกมาไว้ในเว็บนี้ กดลิงก์เพื่อเปิดไฟล์ที่ต้นทาง</p>
+    <ul class="links" id="bkReal" style="margin-top:14px"></ul>
+  </div></div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap">แผนเรียน 1 ปี สู่ CEDT จุฬา · เนื้อหาเรียงจากพื้นฐานไปยาก ตามน้ำหนักคะแนนรอบ Admission ปี 70 · เช็กเกณฑ์ใหม่ทุกปี</div></footer>
+
+<script>
+window.MD={};window.MC={};window.MV={};window.MVOC={};
+window.QB={math:[],python:[],tpat3:[],tgat:[]};window.QC={math:[],python:[],tpat3:[],tgat:[]};window.QX={math:{},python:{},tpat3:{},tgat:{}};  /* QX[k][เลขข้อ] = วิธีทำ/อธิบายเพิ่ม */  /* คลังโจทย์: [เดือนของบท, ระดับ 1-3, โจทย์, เฉลย] */
+function code(s){return `<div class="codebox"><button class="copy" type="button">คัดลอก</button><pre><code>${s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}</code></pre></div>`;}
+</script>
+<script src="months/m3.js"></script>
+<script src="months/m4.js"></script>
+<script src="months/m5.js"></script>
+<script src="months/m6.js"></script>
+<script src="months/m7.js"></script>
+<script src="months/m8.js"></script>
+<script src="months/m9.js"></script>
+<script src="months/m10.js"></script>
+<script src="months/m11.js"></script>
+<script src="months/m12.js"></script>
+<!--MONTHS-->
+<script src="qbank/math1.js"></script>
+<script src="qbank/math2.js"></script>
+<script src="qbank/python1.js"></script>
+<script src="qbank/python2.js"></script>
+<script src="qbank/tpat3a.js"></script>
+<script src="qbank/tpat3b.js"></script>
+<script src="qbank/tgat1.js"></script>
+<script src="qbank/tgat2.js?v=2"></script>
+<script src="qbank/c-math.js"></script>
+<script src="qbank/c-python.js"></script>
+<script src="qbank/c-python-w.js"></script>
+<script src="qbank/c-tgat.js?v=2"></script>
+<script src="qbank/c-tpat3.js"></script>
+<script src="qbank/x-math.js"></script>
+<script src="qbank/x-python.js"></script>
+<script src="qbank/x-tpat3.js"></script>
+<script src="qbank/x-tgat.js"></script>
+<script src="months/exmc.js"></script>
+<!--QBANK-->
+<script>
+{
+const S = {
+  math:{name:"คณิต",full:"คณิต (A-Level คณิต 1)",c:"var(--math)"},
+  python:{name:"Python",full:"Python",c:"var(--py)"},
+  tpat3:{name:"TPAT3",full:"TPAT3",c:"var(--tp)",dk:1},
+  tgat:{name:"TGAT",full:"TGAT",c:"var(--tg)"}
+};
+
+const months = [
+ ["เซต · ตรรกศาสตร์ · ฟังก์ชันพื้นฐาน","ตัวแปร · input/print · if-else","มิติสัมพันธ์ · หน่วย SI","Tenses · คำศัพท์ชุด 1 · อนุกรมตัวเลข · ตรรกะเบื้องต้น"],
+ ["จำนวนจริง · สมการและอสมการ · ค่าสัมบูรณ์","while · for · range","เวกเตอร์ · การเคลื่อนที่แนวตรง","Passive voice · คำศัพท์ชุด 2 · อุปมาอุปไมย (analogy)"],
+ ["เอกซ์โพเนนเชียล · ลอการิทึม","list · string","กฎการเคลื่อนที่ของนิวตัน · แรงเสียดทาน","Conditionals · อ่านจับใจความสั้น · โจทย์ตัวเลขเชิงปริมาณ"],
+ ["ตรีโกณมิติ 1: วงกลมหนึ่งหน่วย · อัตราส่วนตรีโกณ","ฟังก์ชัน (def) · ขอบเขตตัวแปร","งาน · พลังงาน · โมเมนตัม","Relative clauses · บทสนทนา · การสรุปความ"],
+ ["ตรีโกณมิติ 2: เอกลักษณ์ · กฎ sin/cos · เรขาคณิตวิเคราะห์","dict · set · tuple · อ่าน-เขียนไฟล์","ไฟฟ้ากระแส · วงจร","Reported speech · อ่านบทความยาว · มิติสัมพันธ์ TGAT2"],
+ ["เวกเตอร์ · เมทริกซ์","อัลกอริทึม: ค้นหา · เรียงลำดับ · Big-O เบื้องต้น","อะตอม · ตารางธาตุ · พันธะเคมี","Error identification · คำศัพท์ชุด 3 · TGAT3 สมรรถนะการทำงาน"],
+ ["จำนวนเชิงซ้อน · ภาคตัดกรวย","คลาสและออบเจกต์ (OOP)","คาน · รอก · เฟือง · ความถนัดเชิงช่าง","Connectors · เขียน/เติมบทสนทนา · ตรรกะเงื่อนไข"],
+ ["ลำดับ · อนุกรม","โปรเจกต์ 1: เกมหรือแอปเล็ก (pygame หรือ tkinter)","ปริมาณสัมพันธ์ (โมล) · สารละลาย","ข้อสอบ TGAT1 เก่า 1 ชุด"],
+ ["หลักการนับ · ความน่าจะเป็น","ข้อมูล: pandas · กราฟด้วย matplotlib","ความร้อน · ของไหล · คลื่น","ข้อสอบ TGAT2 เก่า 1 ชุด"],
+ ["สถิติ","Git · GitHub · โปรเจกต์ 2 สำหรับพอร์ต","แม่เหล็กไฟฟ้า · วัสดุและเทคโนโลยีวิศวกรรม","ข้อสอบ TGAT3 เก่า 1 ชุด"],
+ ["แคลคูลัส: ลิมิต · อนุพันธ์ · ปริพันธ์","โจทย์แข่งขันบน programming.in.th","ข้อสอบ TPAT3 เก่า 1 ชุด","ทำ TGAT ครบชุดจับเวลา"],
+ ["ข้อสอบ A-Level เก่าเต็มฉบับ 2 ชุด","ขัดโปรเจกต์ · เขียน README · ทำหน้าพอร์ต","ทำ TPAT3 ครบชุดจับเวลา","ทบทวนจุดอ่อน"]
+];
+const mnames = ["ธ.ค.","ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย.","ต.ค.","พ.ย."];
+const keys = ["math","python","tpat3","tgat"];
+
+const week = [
+ ["จันทร์","math","python","tgat:TGAT อังกฤษ"],
+ ["อังคาร","math","tpat3","python"],
+ ["พุธ","math","python","tgat:TGAT การคิด"],
+ ["พฤหัสบดี","math","tpat3","tgat:TGAT อังกฤษ"],
+ ["ศุกร์","math","python","tpat3"],
+ ["เสาร์","math:คณิต (แบบฝึกรวมของสัปดาห์)","python:Python (มินิโปรเจกต์)","tgat:TGAT การคิด"],
+ ["อาทิตย์","rev:ทบทวนคำศัพท์และข้อที่ทำผิด 1 ชม.","",""]
+];
+const hrs = [["math",6],["python",5],["tgat",4],["tpat3",3],["rev",1]];
+
+const code = s => `<div class="codebox"><button class="copy" type="button">คัดลอก</button><pre><code>${s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}</code></pre></div>`;
+
+/* ---------- เนื้อหาเดือน 1 ---------- */
+const C1 = {
+math:{
+ title:"เดือน 1 คณิต: เซต ตรรกศาสตร์ ฟังก์ชัน",
+ intro:"สามเรื่องนี้เป็นภาษาพื้นฐานของคณิตทุกบทที่ตามมา ใช้เวลาเรื่องละประมาณ 1 สัปดาห์ แล้วสัปดาห์ที่ 4 ทำแบบฝึกทั้งหมด",
+ lessons:[
+ ["1.1","เซต",`<p>เซตคือกลุ่มของสิ่งของที่บอกได้แน่ชัดว่าอะไรอยู่ในกลุ่ม เช่น A = {1, 2, 3} หมายความว่า 1 ∈ A แต่ 5 ∉ A</p>
+ <ul><li><b>เซตว่าง (∅)</b> คือเซตที่ไม่มีสมาชิก</li>
+ <li><b>สับเซต</b> A ⊂ B แปลว่าสมาชิกทุกตัวของ A อยู่ใน B ด้วย เซตที่มีสมาชิก n ตัวมีสับเซตทั้งหมด 2ⁿ เซต</li>
+ <li><b>เพาเวอร์เซต</b> P(A) คือเซตของสับเซตทั้งหมดของ A</li>
+ <li><b>ยูเนียน</b> A ∪ B = สมาชิกที่อยู่ใน A หรือ B (หรือทั้งคู่)</li>
+ <li><b>อินเตอร์เซกชัน</b> A ∩ B = สมาชิกที่อยู่ในทั้ง A และ B</li>
+ <li><b>ผลต่าง</b> A − B = อยู่ใน A แต่ไม่อยู่ใน B</li>
+ <li><b>คอมพลีเมนต์</b> A′ = สมาชิกในเอกภพสัมพัทธ์ U ที่ไม่อยู่ใน A</li></ul>
+ <p>สูตรที่ออกสอบบ่อยที่สุดของบทนี้ ใช้หาจำนวนสมาชิก:</p>
+ <div class="formula"><div>n(A ∪ B) = n(A) + n(B) − n(A ∩ B)</div><div>n(A ∪ B ∪ C) = n(A) + n(B) + n(C) − n(A ∩ B) − n(A ∩ C) − n(B ∩ C) + n(A ∩ B ∩ C)</div></div>
+ <p class="tip"><b>เทคนิค:</b> โจทย์ปัญหาเรื่องคนชอบอะไรบ้าง ให้วาดแผนภาพเวนน์ทุกครั้ง แล้วเติมตัวเลขจากตรงกลาง (ส่วนที่ซ้อนกันมากที่สุด) ออกไปข้างนอก</p>`],
+ ["1.2","ตรรกศาสตร์",`<p>ประพจน์คือประโยคที่บอกได้ว่าจริง (T) หรือเท็จ (F) เพียงอย่างเดียว เช่น “2 + 3 = 5” เป็นประพจน์ แต่ “ปิดประตูด้วย” ไม่ใช่</p>
+ <div class="scroll"><table><thead><tr><th>ตัวเชื่อม</th><th>อ่านว่า</th><th>เป็นเท็จเมื่อ</th></tr></thead><tbody>
+ <tr><td>p ∧ q</td><td>p และ q</td><td>มีตัวใดตัวหนึ่งเท็จ</td></tr>
+ <tr><td>p ∨ q</td><td>p หรือ q</td><td>ทั้งคู่เท็จ</td></tr>
+ <tr><td>p → q</td><td>ถ้า p แล้ว q</td><td>p จริง แต่ q เท็จ (กรณีเดียว)</td></tr>
+ <tr><td>p ↔ q</td><td>p ก็ต่อเมื่อ q</td><td>ค่าความจริงต่างกัน</td></tr>
+ <tr><td>~p</td><td>ไม่ p</td><td>p จริง</td></tr></tbody></table></div>
+ <p style="margin-top:12px">รูปแบบที่สมมูลกัน (ใช้แทนกันได้) ที่ต้องจำ:</p>
+ <div class="formula"><div>p → q ≡ ~p ∨ q ≡ ~q → ~p</div><div>~(p ∧ q) ≡ ~p ∨ ~q   และ   ~(p ∨ q) ≡ ~p ∧ ~q   (เดอมอร์แกน)</div><div>~(p → q) ≡ p ∧ ~q</div></div>
+ <p><b>ตัวบ่งปริมาณ:</b> ∀x หมายถึง “สำหรับ x ทุกตัว” และ ∃x หมายถึง “มี x บางตัว” นิเสธของ ∀x[P(x)] คือ ∃x[~P(x)] และกลับกัน</p>
+ <p class="tip"><b>เทคนิค:</b> โจทย์ “ถ้า p → q เป็นเท็จ” ให้ตีความทันทีว่า p เป็นจริงและ q เป็นเท็จ เพราะเป็นกรณีเดียวที่ทำให้เท็จ</p>`],
+ ["1.3","ฟังก์ชัน",`<p>ฟังก์ชันคือกฎที่จับคู่ x แต่ละตัวกับ y ได้เพียงตัวเดียว เช่น f(x) = 2x + 3 หมายความว่าใส่ x = 4 จะได้ f(4) = 11</p>
+ <ul><li><b>โดเมน (D<sub>f</sub>)</b> คือค่า x ทั้งหมดที่ใส่ได้ <b>เรนจ์ (R<sub>f</sub>)</b> คือค่า y ทั้งหมดที่ออกมา</li>
+ <li><b>หาโดเมน:</b> ตัวส่วนห้ามเป็น 0 และค่าในรูทที่สองห้ามติดลบ</li>
+ <li><b>ฟังก์ชันประกอบ</b> (f ∘ g)(x) = f(g(x)) ทำตัวในก่อนเสมอ</li>
+ <li><b>ฟังก์ชันผกผัน</b> f⁻¹: สลับ x กับ y แล้วแก้สมการหา y</li>
+ <li><b>ฟังก์ชันกำลังสอง</b> f(x) = a(x − h)² + k มีจุดยอดที่ (h, k) ถ้า a &gt; 0 กราฟหงายและค่าต่ำสุดคือ k</li></ul>
+ <p class="tip"><b>ตัวอย่าง:</b> f(x) = 3x − 1 และ g(x) = x + 2 จะได้ f(g(x)) = 3(x + 2) − 1 = 3x + 5</p>`]
+ ],
+ pass:12,
+ ex:[
+ ["A = {1, 2, 3, 4} และ B = {3, 4, 5, 6} จงหา A ∪ B, A ∩ B และ A − B","A ∪ B = {1, 2, 3, 4, 5, 6} · A ∩ B = {3, 4} · A − B = {1, 2}"],
+ ["เซต {a, b, c, d} มีสับเซตทั้งหมดกี่เซต และมีสับเซตแท้กี่เซต","สับเซตทั้งหมด 2⁴ = 16 เซต · สับเซตแท้ 16 − 1 = 15 เซต"],
+ ["ถ้า n(A) = 25, n(B) = 18 และ n(A ∩ B) = 7 จงหา n(A ∪ B)","n(A ∪ B) = 25 + 18 − 7 = 36"],
+ ["นักเรียน 50 คน ชอบคณิต 30 คน ชอบอังกฤษ 25 คน ไม่ชอบทั้งสองวิชา 5 คน มีกี่คนที่ชอบทั้งสองวิชา","คนที่ชอบอย่างน้อย 1 วิชา = 50 − 5 = 45 จาก 30 + 25 − x = 45 ได้ x = 10 คน"],
+ ["จงเขียนเพาเวอร์เซตของ {1, 2}","P({1, 2}) = {∅, {1}, {2}, {1, 2}}"],
+ ["ถ้า p เป็นจริงและ q เป็นเท็จ ประพจน์ p → q มีค่าความจริงเป็นอะไร","เท็จ เพราะ T → F เป็นกรณีเดียวที่เท็จ"],
+ ["~(p ∧ q) สมมูลกับประพจน์ใด","~p ∨ ~q (กฎเดอมอร์แกน)"],
+ ["ถ้า p → q เป็นเท็จ จงหาค่าความจริงของ (p ∨ r) → (q ∧ r)","p → q เท็จ แปลว่า p = T และ q = F ดังนั้น p ∨ r = T และ q ∧ r = F จึงได้ T → F = เท็จ ไม่ว่า r เป็นอะไร"],
+ ["จงหานิเสธของ ∀x[x² ≥ 0] เมื่อ x เป็นจำนวนจริง และบอกว่าประพจน์เดิมจริงหรือเท็จ","นิเสธคือ ∃x[x² &lt; 0] · ประพจน์เดิมจริง เพราะจำนวนจริงยกกำลังสองไม่ติดลบ"],
+ ["จงเขียน p → q ในรูปที่สมมูลกันมา 2 แบบ","~p ∨ q และ ~q → ~p"],
+ ["f(x) = 2x + 3 และ g(x) = x² จงหา f(g(2)) และ g(f(2))","g(2) = 4 → f(4) = 11 · f(2) = 7 → g(7) = 49 (สังเกตว่า f(g(x)) ≠ g(f(x)))"],
+ ["จงหาโดเมนและเรนจ์ของ f(x) = √(x − 3)","x − 3 ≥ 0 ได้โดเมน [3, ∞) · รากที่สองไม่ติดลบ ได้เรนจ์ [0, ∞)"],
+ ["จงหาโดเมนและเรนจ์ของ f(x) = 1/(x − 2)","x ≠ 2 ได้โดเมน ℝ − {2} · เศษส่วนนี้ไม่มีวันเป็น 0 ได้เรนจ์ ℝ − {0}"],
+ ["f(x) = 3x − 5 จงหา f⁻¹(x)","y = 3x − 5 สลับเป็น x = 3y − 5 แก้ได้ y = (x + 5)/3 ดังนั้น f⁻¹(x) = (x + 5)/3"],
+ ["ถ้า f(x + 1) = 2x + 5 จงหา f(x) และ f(4)","ให้ t = x + 1 แล้ว x = t − 1 ได้ f(t) = 2(t − 1) + 5 = 2t + 3 ดังนั้น f(x) = 2x + 3 และ f(4) = 11"],
+ ["จงหาค่าต่ำสุดและเรนจ์ของ f(x) = x² − 4x + 7","f(x) = (x − 2)² + 3 ค่าต่ำสุดคือ 3 เมื่อ x = 2 · เรนจ์ [3, ∞)"]
+ ]
+},
+python:{
+ title:"เดือน 1 Python: ตัวแปร รับค่า และเงื่อนไข",
+ intro:`จบเดือนนี้คุณจะเขียนโปรแกรมที่รับข้อมูล คำนวณ และตัดสินใจตามเงื่อนไขได้ เริ่มได้ทันทีที่ <a href="https://www.programiz.com/python-programming/online-compiler">programiz.com</a> โดยไม่ต้องติดตั้งอะไร หรือติดตั้ง Python จาก <a href="https://www.python.org">python.org</a> แล้วใช้โปรแกรม Thonny หรือ VS Code`,
+ lessons:[
+ ["1.1","print และตัวแปร",code(`print("สวัสดี CEDT")
+name = "ต้น"        # str ข้อความ
+age = 15            # int จำนวนเต็ม
+height = 168.5      # float ทศนิยม
+is_student = True   # bool จริง/เท็จ
+print(name, "อายุ", age, "ปี")
+print(f"{name} สูง {height} ซม.")   # f-string ใส่ตัวแปรในข้อความ`)+
+ `<p><b>เครื่องหมายคำนวณ:</b> <code>+ - * /</code> บวก ลบ คูณ หาร · <code>//</code> หารเอาส่วนเต็ม · <code>%</code> เศษจากการหาร · <code>**</code> ยกกำลัง</p>
+ <p class="tip"><b>ตัวอย่าง:</b> <code>17 // 5</code> ได้ 3 และ <code>17 % 5</code> ได้ 2</p>`],
+ ["1.2","รับค่าด้วย input",`<p><code>input()</code> คืนค่าเป็นข้อความเสมอ ถ้าจะคำนวณต้องแปลงเป็นตัวเลขก่อน</p>`+code(`a = int(input("ใส่เลขตัวที่ 1: "))
+b = float(input("ใส่เลขตัวที่ 2: "))
+print("ผลบวก =", a + b)`)+`<p class="tip"><b>ข้อผิดพลาดที่พบบ่อย:</b> ลืม <code>int()</code> แล้ว "2" + "3" ได้ "23" ไม่ใช่ 5</p>`],
+ ["1.3","if / elif / else",code(`score = int(input("คะแนน: "))
+if score >= 80:
+    print("เกรด 4")
+elif score >= 70:
+    print("เกรด 3")
+else:
+    print("ต้องพยายามอีกนิด")`)+
+ `<ul><li><b>ตัวเปรียบเทียบ:</b> <code>==</code> เท่ากับ · <code>!=</code> ไม่เท่ากับ · <code>&gt; &lt; &gt;= &lt;=</code></li>
+ <li><b>เชื่อมเงื่อนไข:</b> <code>and</code> <code>or</code> <code>not</code> (ตรงกับ ∧ ∨ ~ ในบทตรรกศาสตร์)</li></ul>
+ <p class="tip"><b>สำคัญ:</b> โค้ดใต้ if ต้องเยื้องเข้า 4 ช่องเสมอ Python ใช้การเยื้องแบ่งบล็อกโค้ด</p>`]
+ ],
+ pass:6,
+ ex:[
+ ["แสดงชื่อ ชั้น และโรงเรียนของคุณคนละบรรทัด",code(`print("ชื่อ: ต้น")
+print("ชั้น: ม.4")
+print("โรงเรียน: ...")`)],
+ ["รับเลข 2 จำนวน แล้วแสดงผลบวก ลบ คูณ หาร",code(`a = float(input("a: "))
+b = float(input("b: "))
+print("บวก", a + b, "ลบ", a - b, "คูณ", a * b)
+if b != 0:
+    print("หาร", a / b)
+else:
+    print("หารด้วย 0 ไม่ได้")`)],
+ ["รับเลข 1 จำนวน แล้วบอกว่าเป็นเลขคู่หรือเลขคี่",code(`n = int(input("เลข: "))
+if n % 2 == 0:
+    print("เลขคู่")
+else:
+    print("เลขคี่")`)],
+ ["รับเลข 3 จำนวน แล้วแสดงตัวที่มากที่สุด (ห้ามใช้ max)",code(`x = float(input()); y = float(input()); z = float(input())
+biggest = x
+if y > biggest:
+    biggest = y
+if z > biggest:
+    biggest = z
+print("มากที่สุดคือ", biggest)`)],
+ ["รับคะแนน 0–100 แล้วตัดเกรด: 80 ขึ้นไป 4 · 75 ขึ้นไป 3.5 · 70 ขึ้นไป 3 · 65 ขึ้นไป 2.5 · 60 ขึ้นไป 2 · 55 ขึ้นไป 1.5 · 50 ขึ้นไป 1 · ต่ำกว่า 50 ได้ 0 และถ้าคะแนนเกิน 100 หรือติดลบให้แสดง “คะแนนไม่ถูกต้อง”",code(`s = float(input("คะแนน: "))
+if s < 0 or s > 100:
+    print("คะแนนไม่ถูกต้อง")
+elif s >= 80: print(4)
+elif s >= 75: print(3.5)
+elif s >= 70: print(3)
+elif s >= 65: print(2.5)
+elif s >= 60: print(2)
+elif s >= 55: print(1.5)
+elif s >= 50: print(1)
+else: print(0)`)],
+ ["รับปี พ.ศ. แล้วบอกว่าเป็นปีอธิกสุริยคติ (กุมภาพันธ์มี 29 วัน) หรือไม่ กฎคือ ปี ค.ศ. หารด้วย 4 ลงตัว และ (หารด้วย 100 ไม่ลงตัว หรือ หารด้วย 400 ลงตัว)",code(`y = int(input("ปี พ.ศ.: ")) - 543
+if y % 4 == 0 and (y % 100 != 0 or y % 400 == 0):
+    print("ปีอธิกสุริยคติ")
+else:
+    print("ปีปกติ")`)],
+ ["รับจำนวนวินาที แล้วแปลงเป็น ชั่วโมง นาที วินาที เช่น 3725 → 1 ชั่วโมง 2 นาที 5 วินาที",code(`sec = int(input("วินาที: "))
+h = sec // 3600
+m = (sec % 3600) // 60
+s = sec % 60
+print(f"{h} ชั่วโมง {m} นาที {s} วินาที")`)],
+ ["รับรัศมีวงกลม แล้วแสดงพื้นที่และเส้นรอบวง ปัดทศนิยม 2 ตำแหน่งด้วย round()",code(`import math
+r = float(input("รัศมี: "))
+print("พื้นที่", round(math.pi * r ** 2, 2))
+print("เส้นรอบวง", round(2 * math.pi * r, 2))`)]
+ ],
+ exNote:"เขียนต่างจากเฉลยได้ ถ้าลองหลายค่าแล้วผลถูกก็ใช้ได้",
+ project:{t:"มินิโปรเจกต์: เครื่องคิดเลขแบบเมนู",
+  d:"ให้โปรแกรมแสดงเมนู 1) บวก 2) ลบ 3) คูณ 4) หาร รับตัวเลือกและเลข 2 จำนวน แล้วแสดงผล ถ้าหารด้วย 0 ให้แจ้งเตือนแทนการคำนวณ และถ้าเลือกเมนูที่ไม่มีให้แสดง “ไม่มีเมนูนี้” เก็บโค้ดไว้ เดือน 10 จะอัปขึ้น GitHub",
+  a:code(`print("1) บวก 2) ลบ 3) คูณ 4) หาร")
+c = input("เลือกเมนู: ")
+a = float(input("เลขตัวที่ 1: "))
+b = float(input("เลขตัวที่ 2: "))
+if c == "1":
+    print(a + b)
+elif c == "2":
+    print(a - b)
+elif c == "3":
+    print(a * b)
+elif c == "4":
+    if b == 0:
+        print("หารด้วย 0 ไม่ได้")
+    else:
+        print(a / b)
+else:
+    print("ไม่มีเมนูนี้")`)}
+},
+tpat3:{
+ title:"เดือน 1 TPAT3: มิติสัมพันธ์และหน่วย SI",
+ intro:"TPAT3 วัดความถนัดวิศวกรรม ครอบคลุมฟิสิกส์ เคมีพื้นฐาน ความถนัดเชิงช่าง และมิติสัมพันธ์ เดือนแรกเริ่มจากมิติสัมพันธ์ เพราะฝึกได้เร็วและไม่ต้องใช้ความรู้ฟิสิกส์มาก",
+ lessons:[
+ ["1.1","มิติสัมพันธ์",`<p><b>ลูกบาศก์ทาสีแล้วตัด:</b> ลูกบาศก์ขนาด n×n×n ทาสีทุกด้านแล้วตัดเป็นลูกเล็ก จะได้</p>
+ <div class="scroll"><table><thead><tr><th>จำนวนด้านที่มีสี</th><th>ตำแหน่ง</th><th>จำนวนลูก</th></tr></thead><tbody>
+ <tr><td>3 ด้าน</td><td>มุม</td><td>8</td></tr>
+ <tr><td>2 ด้าน</td><td>ขอบ</td><td>12(n − 2)</td></tr>
+ <tr><td>1 ด้าน</td><td>หน้า</td><td>6(n − 2)²</td></tr>
+ <tr><td>ไม่มีสี</td><td>ข้างใน</td><td>(n − 2)³</td></tr></tbody></table></div>
+ <ul style="margin-top:12px"><li><b>รูปคลี่ลูกบาศก์:</b> ช่องที่อยู่ห่างกันหนึ่งช่องในแถวเดียวกันคือหน้าตรงข้ามกัน</li>
+ <li><b>ลูกเต๋ามาตรฐาน:</b> หน้าตรงข้ามรวมกันได้ 7 เสมอ (1–6, 2–5, 3–4)</li>
+ <li><b>ภาพสะท้อนในกระจกของนาฬิกา:</b> เวลาจริง = 11:60 − เวลาที่เห็นในกระจก</li></ul>
+ <p class="tip"><b>ทรงตัน:</b> สูตรออยเลอร์ V − E + F = 2 (จุดยอด − ขอบ + หน้า) ใช้ตรวจคำตอบเวลานับ</p>`],
+ ["1.2","หน่วย SI และการแปลงหน่วย",`<div class="scroll"><table><thead><tr><th>คำนำหน้า</th><th>สัญลักษณ์</th><th>ค่า</th></tr></thead><tbody>
+ <tr><td>เมกะ</td><td>M</td><td>10⁶</td></tr><tr><td>กิโล</td><td>k</td><td>10³</td></tr><tr><td>เซนติ</td><td>c</td><td>10⁻²</td></tr>
+ <tr><td>มิลลิ</td><td>m</td><td>10⁻³</td></tr><tr><td>ไมโคร</td><td>μ</td><td>10⁻⁶</td></tr><tr><td>นาโน</td><td>n</td><td>10⁻⁹</td></tr></tbody></table></div>
+ <p style="margin-top:12px">ทางลัดที่ใช้บ่อย:</p>
+ <div class="formula"><div>km/h → m/s ให้หารด้วย 3.6</div><div>1 kWh = 3.6 × 10⁶ J</div><div>1 g/cm³ = 1000 kg/m³</div></div>`]
+ ],
+ pass:9,
+ ex:[
+ ["ลูกบาศก์ 3×3×3 ทาสีทุกด้านแล้วตัดเป็นลูกเล็ก 27 ลูก จงหาจำนวนลูกที่มีสี 3, 2, 1 และ 0 ด้าน","สี 3 ด้าน 8 · 2 ด้าน 12 · 1 ด้าน 6 · ไม่มีสี 1 (รวม 27)"],
+ ["ทำแบบข้อ 1 กับลูกบาศก์ 4×4×4","สี 3 ด้าน 8 · 2 ด้าน 12 × 2 = 24 · 1 ด้าน 6 × 4 = 24 · ไม่มีสี 2³ = 8 (รวม 64)"],
+ ["รูปคลี่ลูกบาศก์: แถวกลางมี 4 ช่องเรียงกันเป็น 1, 2, 3, 4 ช่อง 5 อยู่เหนือช่อง 2 และช่อง 6 อยู่ใต้ช่อง 2 เมื่อพับแล้ว หน้าใดตรงข้ามกันบ้าง","1 ตรงข้าม 3 · 2 ตรงข้าม 4 · 5 ตรงข้าม 6"],
+ ["ลูกเต๋ามาตรฐานวางให้หน้าบนเป็น 2 และหน้าหน้าเป็น 3 หน้าล่างและหน้าหลังเป็นเลขอะไร","หน้าล่าง 7 − 2 = 5 · หน้าหลัง 7 − 3 = 4"],
+ ["หมุนตัวอักษร b ไป 180° บนกระดาษ จะได้ตัวอักษรใด และถ้าสะท้อนกระจกในแนวซ้าย-ขวาจะได้ตัวใด","หมุน 180° ได้ q · สะท้อนซ้าย-ขวาได้ d"],
+ ["นาฬิกาเข็มในกระจกแสดงเวลา 3:15 เวลาจริงคือกี่โมง","11:60 − 3:15 = 8:45"],
+ ["ปริซึมฐานสามเหลี่ยมมีจุดยอด ขอบ และหน้าอย่างละเท่าใด","จุดยอด 6 ขอบ 9 หน้า 5 (ตรวจ: 6 − 9 + 5 = 2)"],
+ ["พีระมิดฐานสี่เหลี่ยมจัตุรัสมีจุดยอด ขอบ และหน้าอย่างละเท่าใด","จุดยอด 5 ขอบ 8 หน้า 5 (ตรวจ: 5 − 8 + 5 = 2)"],
+ ["แปลง 72 km/h เป็น m/s","72 ÷ 3.6 = 20 m/s"],
+ ["5 mA เท่ากับกี่แอมแปร์ (เขียนในรูปเลขยกกำลังสิบ)","5 × 10⁻³ A"],
+ ["ไฟ 2 kW เปิด 3 ชั่วโมง ใช้พลังงานกี่ kWh และกี่จูล","2 × 3 = 6 kWh = 6 × 3.6 × 10⁶ = 2.16 × 10⁷ J"],
+ ["ความหนาแน่น 2.7 g/cm³ เท่ากับกี่ kg/m³","2.7 × 1000 = 2700 kg/m³"]
+ ]
+},
+tgat:{
+ title:"เดือน 1 TGAT: Tenses คำศัพท์ และการคิดเชิงเหตุผล",
+ intro:"TGAT มี 3 ส่วน: TGAT1 การสื่อสารภาษาอังกฤษ · TGAT2 การคิดอย่างมีเหตุผล · TGAT3 สมรรถนะการทำงานในอนาคต เดือนนี้ปูพื้นภาษาอังกฤษและการคิด ส่วน TGAT3 เริ่มเดือน 6",
+ lessons:[
+ ["1.1","Tenses ที่ออกบ่อย",`<div class="scroll"><table class="stack"><thead><tr><th>Tense</th><th>รูป</th><th>ใช้เมื่อ</th><th>ตัวอย่าง</th></tr></thead><tbody>
+ <tr><td><b>Present simple</b></td><td>V1 (he/she/it + s)</td><td>ความจริง นิสัย สิ่งที่ทำประจำ</td><td><i>She studies every night.</i></td></tr>
+ <tr><td><b>Present continuous</b></td><td>is/am/are + V-ing</td><td>กำลังทำอยู่ตอนนี้</td><td><i>I am coding now.</i></td></tr>
+ <tr><td><b>Present perfect</b></td><td>has/have + V3</td><td>ทำมาตั้งแต่อดีตจนถึงตอนนี้ (since/for)</td><td><i>I have lived here since 2020.</i></td></tr>
+ <tr><td><b>Past simple</b></td><td>V2</td><td>จบไปแล้วในอดีต (yesterday, ago)</td><td><i>We won the contest last year.</i></td></tr>
+ <tr><td><b>Past continuous</b></td><td>was/were + V-ing</td><td>กำลังทำอยู่ในอดีต แล้วมีอีกเหตุการณ์แทรก</td><td><i>I was sleeping when she called.</i></td></tr>
+ <tr><td><b>Past perfect</b></td><td>had + V3</td><td>เกิดก่อนอีกเหตุการณ์ในอดีต</td><td><i>The bus had left before I arrived.</i></td></tr>
+ <tr><td><b>Future simple</b></td><td>will + V1</td><td>ตัดสินใจ ทำนาย</td><td><i>I will apply to CEDT.</i></td></tr></tbody></table></div>
+ <p class="tip" style="margin-top:12px"><b>Subject-verb agreement ที่ออกบ่อย:</b> each / every / everyone ใช้กริยาเอกพจน์ · either…or / neither…nor ให้กริยาตามประธานตัวที่ใกล้กว่า · The number of + นามพหูพจน์ ใช้กริยาเอกพจน์</p>`],
+ ["1.2","คำศัพท์ชุด 1",`<p>30 คำ ท่องวันละ 5 คำ ทบทวนวันอาทิตย์ กด “โหมดทดสอบ” เพื่อซ่อนความหมาย แล้วแตะคำเพื่อเฉลยทีละคำ</p>
+ <button class="btn quizBtn" type="button" aria-pressed="false">โหมดทดสอบ: ปิด</button>
+ <div class="vocab" data-voc="1"></div>`],
+ ["1.3","การคิดเชิงเหตุผล (TGAT2)",`<ul><li><b>อนุกรมตัวเลข:</b> หาผลต่างระหว่างพจน์ก่อน ถ้าผลต่างไม่คงที่ ให้หาผลต่างชั้นที่ 2 หรือดูว่าเป็นการคูณ กำลังสอง หรือฟีโบนักชี</li>
+ <li><b>อุปมาอุปไมย:</b> หาความสัมพันธ์ของคู่แรกให้ชัด (อาชีพ–สถานที่ ส่วน–ทั้งหมด เครื่องมือ–งาน) แล้วใช้ความสัมพันธ์เดียวกันกับคู่ที่สอง</li></ul>
+ <p class="tip"><b>กับดักที่ออกบ่อย:</b> “ถ้า p แล้ว q” และรู้ว่า q ไม่จริง สรุปได้ว่า p ไม่จริง แต่ถ้ารู้แค่ว่า q จริง สรุปเรื่อง p ไม่ได้</p>`]
+ ],
+ pass:12,
+ ex:[
+ ["She ___ (go) to school by bus every day.","goes (she + present simple เติม es)"],
+ ["They ___ (watch) a movie when the phone rang.","were watching (กำลังทำอยู่แล้วมีเหตุการณ์แทรก)"],
+ ["I ___ (live) in Bangkok since 2020.","have lived (since + present perfect)"],
+ ["Neither the teacher nor the students ___ (is / are) ready.","are (ตามประธานตัวใกล้คือ students)"],
+ ["Each of the boys ___ (has / have) a bike.","has (each ใช้เอกพจน์)"],
+ ["By the time we arrived, the train ___ (leave).","had left (เกิดก่อนอีกเหตุการณ์ในอดีต)"],
+ ["The new policy had a significant ___ on prices. (impact / impress / import)","impact"],
+ ["She exercises daily to ___ her health. (maintain / obtain / contain)","maintain"],
+ ["2, 6, 12, 20, 30, ?","42 (ผลต่าง 4, 6, 8, 10, 12 หรือ n(n + 1) = 6 × 7)"],
+ ["1, 1, 2, 3, 5, 8, ?","13 (สองตัวหน้าบวกกัน)"],
+ ["3, 9, 27, 81, ?","243 (คูณ 3)"],
+ ["100, 96, 88, 76, 60, ?","40 (ผลต่าง −4, −8, −12, −16, −20)"],
+ ["หมอ : โรงพยาบาล = ครู : ?","โรงเรียน (อาชีพ : สถานที่ทำงาน)"],
+ ["ทุกคนที่เรียน CEDT เขียนโปรแกรมได้ และต้นเขียนโปรแกรมได้ สรุปได้หรือไม่ว่าต้นเรียน CEDT","สรุปไม่ได้ คนที่เขียนโปรแกรมได้อาจไม่ได้เรียน CEDT"],
+ ["ถ้าฝนตก ถนนจะเปียก วันนี้ถนนไม่เปียก สรุปได้ว่าอะไร","ฝนไม่ตก"],
+ ["A อายุมากกว่า B, B อายุมากกว่า C และ D อายุน้อยกว่า C ใครอายุน้อยที่สุด","D (A > B > C > D)"]
+ ]
+}
+};
+
+/* ---------- เนื้อหาเดือน 2 ---------- */
+const C2 = {
+math:{
+ title:"เดือน 2 คณิต: จำนวนจริง สมการ อสมการ และค่าสัมบูรณ์",
+ intro:"เดือนนี้คือเครื่องมือแก้โจทย์ที่ใช้ในทุกบทต่อจากนี้ สัปดาห์ 1 จำนวนจริงและการแยกตัวประกอบ สัปดาห์ 2 สมการและอสมการ สัปดาห์ 3 ค่าสัมบูรณ์ สัปดาห์ 4 ทำแบบฝึกทั้งหมด",
+ lessons:[
+ ["2.1","จำนวนจริงและการแยกตัวประกอบ",`<p>จำนวนจริง (ℝ) แบ่งเป็น <b>จำนวนตรรกยะ</b> (เขียนเป็นเศษส่วน a/b ได้ เช่น 3, −2, 0.75, 0.333…) และ <b>จำนวนอตรรกยะ</b> (ทศนิยมไม่รู้จบแบบไม่ซ้ำ เช่น √2, √7, π)</p>
+ <div class="formula"><div>จำนวนนับ ℕ ⊂ จำนวนเต็ม ℤ ⊂ จำนวนตรรกยะ ℚ ⊂ จำนวนจริง ℝ</div></div>
+ <ul><li><b>ช่วง:</b> (a, b) ไม่รวมปลาย · [a, b] รวมปลาย · (a, ∞) คือ x &gt; a · ∞ ใช้วงเล็บเปิดเสมอ</li>
+ <li><b>ทฤษฎีบทเศษเหลือ:</b> หาร P(x) ด้วย x − c เหลือเศษ P(c) ถ้า P(c) = 0 แปลว่า x − c เป็นตัวประกอบ</li></ul>
+ <p>สูตรแยกตัวประกอบที่ต้องจำ:</p>
+ <div class="formula"><div>a² − b² = (a − b)(a + b)</div><div>a² ± 2ab + b² = (a ± b)²</div><div>a³ − b³ = (a − b)(a² + ab + b²)</div><div>a³ + b³ = (a + b)(a² − ab + b²)</div></div>
+ <p class="tip"><b>เทคนิค:</b> พหุนามดีกรี 3 ให้ลองแทน x = ±1, ±2, … (ตัวหารของพจน์ค่าคงที่) หาตัวที่ทำให้ P(x) = 0 แล้วหารสังเคราะห์ให้เหลือกำลังสอง</p>`],
+ ["2.2","สมการและอสมการ",`<p><b>สมการกำลังสอง</b> ax² + bx + c = 0 แก้ได้ด้วยการแยกตัวประกอบ หรือสูตร</p>
+ <div class="formula"><div>x = (−b ± √(b² − 4ac)) / 2a</div><div>ผลบวกราก = −b/a    ผลคูณราก = c/a</div></div>
+ <ul><li>b² − 4ac &gt; 0 มี 2 คำตอบ · = 0 มีรากซ้ำ · &lt; 0 ไม่มีคำตอบเป็นจำนวนจริง</li>
+ <li><b>อสมการ:</b> คูณหรือหารด้วยจำนวนลบ ต้องกลับเครื่องหมาย เช่น −2x &gt; 4 ได้ x &lt; −2</li>
+ <li><b>อสมการพหุนาม:</b> ย้ายข้างให้อีกฝั่งเป็น 0 → แยกตัวประกอบ → มาร์กจุดบนเส้นจำนวน → ใส่เครื่องหมาย + − + สลับจากขวาไปซ้าย</li>
+ <li><b>อสมการเศษส่วน:</b> ใช้เส้นจำนวนเหมือนกัน แต่จุดที่ทำให้ตัวส่วนเป็น 0 ต้องเป็นวงกลมโปร่งเสมอ</li></ul>
+ <p class="tip"><b>กับดัก:</b> ห้ามคูณไขว้ในอสมการเศษส่วน เพราะไม่รู้ว่าตัวส่วนเป็นบวกหรือลบ</p>`],
+ ["2.3","ค่าสัมบูรณ์",`<p>|x| คือระยะห่างจาก x ถึง 0 บนเส้นจำนวน จึงไม่ติดลบเสมอ เช่น |−5| = 5 และ |x − 3| คือระยะจาก x ถึง 3</p>
+ <div class="formula"><div>|x| = x เมื่อ x ≥ 0    และ    |x| = −x เมื่อ x &lt; 0</div><div>|x| = a  →  x = a หรือ x = −a   (a ≥ 0)</div><div>|x| &lt; a  →  −a &lt; x &lt; a</div><div>|x| &gt; a  →  x &lt; −a หรือ x &gt; a</div></div>
+ <ul><li>สมบัติ: |ab| = |a||b| · |x|² = x² · √(x²) = |x|</li>
+ <li>สมการที่มีค่าสัมบูรณ์หลายตัว: หาจุดที่ข้างในแต่ละตัวเป็น 0 แบ่งเป็นช่วง แล้วถอดค่าสัมบูรณ์ทีละช่วง</li></ul>
+ <p class="tip"><b>เทคนิค:</b> คำตอบที่ได้จากแต่ละช่วงต้องอยู่ในช่วงนั้นจริง ถ้าไม่อยู่ให้ตัดทิ้ง</p>`]
+ ],
+ pass:12,
+ ex:[
+ ["แยกตัวประกอบ x² − 5x + 6","(x − 2)(x − 3)"],
+ ["แยกตัวประกอบ x³ − 8","(x − 2)(x² + 2x + 4) ใช้สูตร a³ − b³"],
+ ["หาร P(x) = x³ − 2x² + 3x − 4 ด้วย x − 2 จะเหลือเศษเท่าไร","P(2) = 8 − 8 + 6 − 4 = 2"],
+ ["ถ้า x − 1 เป็นตัวประกอบของ x³ + kx − 3 จงหา k","P(1) = 1 + k − 3 = 0 ได้ k = 2"],
+ ["จำนวนใดเป็นจำนวนอตรรกยะ: √16, 0.333…, √7, 22/7","√7 (√16 = 4 · 0.333… = 1/3 · 22/7 เป็นเศษส่วน)"],
+ ["แก้สมการ x² − 7x + 12 = 0","(x − 3)(x − 4) = 0 ได้ x = 3 หรือ 4"],
+ ["แก้สมการ 2x² + 3x − 2 = 0","(2x − 1)(x + 2) = 0 ได้ x = 1/2 หรือ −2"],
+ ["สมการ x² + 4x + k = 0 มีรากซ้ำ จงหา k","รากซ้ำเมื่อ b² − 4ac = 0 → 16 − 4k = 0 ได้ k = 4"],
+ ["จงหาผลบวกและผลคูณของรากสมการ x² − 6x + 4 = 0","ผลบวก −b/a = 6 · ผลคูณ c/a = 4"],
+ ["แก้อสมการ 3 − 2x &gt; 7","−2x &gt; 4 หารด้วย −2 กลับเครื่องหมาย ได้ x &lt; −2 หรือ (−∞, −2)"],
+ ["แก้อสมการ x² − x − 6 ≤ 0","(x − 3)(x + 2) ≤ 0 ช่วงกลางเป็นลบ ได้ [−2, 3]"],
+ ["แก้อสมการ (x − 1)/(x + 3) ≥ 0","จุด −3 (โปร่ง) และ 1 (ทึบ) ได้ (−∞, −3) ∪ [1, ∞)"],
+ ["แก้สมการ |2x − 1| = 5","2x − 1 = 5 ได้ x = 3 หรือ 2x − 1 = −5 ได้ x = −2"],
+ ["แก้อสมการ |x − 3| &lt; 2","−2 &lt; x − 3 &lt; 2 ได้ 1 &lt; x &lt; 5 หรือ (1, 5)"],
+ ["แก้อสมการ |x + 1| ≥ 4","x + 1 ≥ 4 หรือ x + 1 ≤ −4 ได้ (−∞, −5] ∪ [3, ∞)"],
+ ["แก้สมการ |x − 1| + |x + 2| = 5","แบ่งช่วงที่ −2 และ 1 · x ≥ 1: 2x + 1 = 5 ได้ x = 2 · −2 ≤ x &lt; 1: ได้ 3 = 5 ไม่มีคำตอบ · x &lt; −2: −2x − 1 = 5 ได้ x = −3 · คำตอบ {−3, 2}"]
+ ]
+},
+python:{
+ title:"เดือน 2 Python: while for และ range",
+ intro:`เดือนนี้คุณจะสั่งให้โปรแกรมทำซ้ำได้ ซึ่งเป็นหัวใจของทุกโจทย์เขียนโปรแกรม เริ่มสมัคร <a href="https://programming.in.th">programming.in.th</a> แล้วลองโจทย์ข้อง่ายได้ตั้งแต่เดือนนี้`,
+ lessons:[
+ ["2.1","while: ทำซ้ำจนกว่าเงื่อนไขจะเป็นเท็จ",code(`i = 1
+while i <= 5:
+    print(i)
+    i += 1          # ลืมบรรทัดนี้ = วนไม่รู้จบ
+
+# วนรับค่าจนกว่าจะใส่รหัสถูก
+pw = ""
+while pw != "1234":
+    pw = input("รหัส: ")
+print("เข้าสู่ระบบแล้ว")`)+
+ `<ul><li><code>break</code> ออกจากลูปทันที · <code>continue</code> ข้ามไปรอบถัดไป</li>
+ <li>ใช้ while เมื่อ <b>ไม่รู้ล่วงหน้า</b> ว่าต้องวนกี่รอบ</li></ul>
+ <p class="tip"><b>ถ้าโปรแกรมค้าง:</b> น่าจะวนไม่รู้จบ กด Ctrl + C เพื่อหยุด แล้วเช็กว่าตัวแปรในเงื่อนไขเปลี่ยนค่าในลูปหรือยัง</p>`],
+ ["2.2","for และ range",code(`for i in range(5):        # 0 1 2 3 4
+    print(i)
+
+for i in range(1, 11):    # 1 ถึง 10
+    print(i)
+
+for i in range(10, 0, -1):  # 10 9 8 ... 1 นับถอยหลัง
+    print(i)
+
+for ch in "CEDT":         # วนทีละตัวอักษร
+    print(ch)`)+
+ `<div class="scroll"><table><thead><tr><th>คำสั่ง</th><th>ได้ค่า</th></tr></thead><tbody>
+ <tr><td><code>range(5)</code></td><td>0, 1, 2, 3, 4 (ไม่รวม 5)</td></tr>
+ <tr><td><code>range(2, 6)</code></td><td>2, 3, 4, 5</td></tr>
+ <tr><td><code>range(0, 21, 5)</code></td><td>0, 5, 10, 15, 20</td></tr>
+ <tr><td><code>range(5, 0, -1)</code></td><td>5, 4, 3, 2, 1</td></tr></tbody></table></div>
+ <p class="tip" style="margin-top:12px"><b>จำง่าย:</b> range(เริ่ม, หยุด, ก้าว) ตัวหยุดไม่เคยถูกนับ ใช้ for เมื่อ <b>รู้</b> จำนวนรอบ</p>`],
+ ["2.3","รูปแบบลูปที่ใช้บ่อย",code(`# ตัวสะสม (accumulator) — หาผลรวม
+total = 0
+for x in range(1, 101):
+    total += x
+print(total)        # 5050
+
+# ตัวนับ — นับเลขคู่
+count = 0
+for x in range(1, 21):
+    if x % 2 == 0:
+        count += 1
+
+# ลูปซ้อน — ตารางสูตรคูณ 2 ถึง 3
+for a in range(2, 4):
+    for b in range(1, 13):
+        print(f"{a} x {b} = {a*b}")`)+
+ `<p class="tip"><b>เคล็ดลับ:</b> ตั้งค่าเริ่มต้นตัวสะสมนอกลูปเสมอ ผลรวมเริ่มที่ 0 ผลคูณเริ่มที่ 1</p>`]
+ ],
+ pass:6,
+ ex:[
+ ["แสดงตัวเลข 1 ถึง 100 ที่หารด้วย 7 ลงตัว",code(`for i in range(7, 101, 7):
+    print(i)`)],
+ ["รับ n แล้วหาผลรวม 1 + 2 + … + n ด้วยลูป",code(`n = int(input("n: "))
+total = 0
+for i in range(1, n + 1):
+    total += i
+print(total)`)],
+ ["รับ n แล้วแสดงแม่สูตรคูณแม่ n (คูณ 1 ถึง 12)",code(`n = int(input("แม่: "))
+for i in range(1, 13):
+    print(f"{n} x {i} = {n*i}")`)],
+ ["รับ n แล้วหา n! (n แฟกทอเรียล เช่น 5! = 120)",code(`n = int(input("n: "))
+f = 1
+for i in range(2, n + 1):
+    f *= i
+print(f)`)],
+ ["รับตัวเลขไปเรื่อยๆ จนกว่าจะใส่ 0 แล้วแสดงผลรวมและค่าเฉลี่ย (ไม่นับ 0)",code(`total = 0
+count = 0
+while True:
+    x = float(input("เลข (0 = จบ): "))
+    if x == 0:
+        break
+    total += x
+    count += 1
+print("ผลรวม", total)
+if count > 0:
+    print("ค่าเฉลี่ย", total / count)`)],
+ ["รับ n แล้วบอกว่าเป็นจำนวนเฉพาะหรือไม่",code(`n = int(input("n: "))
+is_prime = n >= 2
+i = 2
+while i * i <= n:       # เช็กถึง √n ก็พอ
+    if n % i == 0:
+        is_prime = False
+        break
+    i += 1
+print("จำนวนเฉพาะ" if is_prime else "ไม่ใช่จำนวนเฉพาะ")`)],
+ ["รับ n แล้วพิมพ์สามเหลี่ยมดาว n แถว (แถวที่ 1 มี * 1 ดวง แถวที่ n มี n ดวง)",code(`n = int(input("n: "))
+for i in range(1, n + 1):
+    print("*" * i)`)],
+ ["รับจำนวนเต็มบวก แล้วหาผลรวมเลขโดด เช่น 1234 → 10 (ใช้ % และ //)",code(`n = int(input("n: "))
+s = 0
+while n > 0:
+    s += n % 10     # เอาหลักหน่วย
+    n //= 10        # ตัดหลักหน่วยทิ้ง
+print(s)`)]
+ ],
+ exNote:"เขียนต่างจากเฉลยได้ ถ้าลองหลายค่าแล้วผลถูกก็ใช้ได้",
+ project:{t:"มินิโปรเจกต์: เกมทายเลข",
+  d:"โปรแกรมสุ่มเลข 1–100 ด้วย random.randint(1, 100) ให้ผู้เล่นทายไปเรื่อยๆ บอกว่า “มากไป” หรือ “น้อยไป” จนกว่าจะถูก แล้วแสดงว่าทายไปกี่ครั้ง ถ้าทำเสร็จแล้วลองเพิ่ม: จำกัดให้ทายได้ 7 ครั้ง และถามว่าจะเล่นอีกรอบไหม",
+  a:code(`import random
+
+secret = random.randint(1, 100)
+tries = 0
+while True:
+    guess = int(input("ทายเลข 1-100: "))
+    tries += 1
+    if guess > secret:
+        print("มากไป")
+    elif guess < secret:
+        print("น้อยไป")
+    else:
+        print(f"ถูกต้อง! ทายไป {tries} ครั้ง")
+        break`)}
+},
+tpat3:{
+ title:"เดือน 2 TPAT3: เวกเตอร์และการเคลื่อนที่แนวตรง",
+ intro:"ฟิสิกส์เรื่องแรกที่ต้องแม่นเพราะใช้ต่อในเรื่องแรง งาน และโมเมนตัม เดือนนี้ฝึกใช้สมการการเคลื่อนที่ 4 สมการให้คล่อง ใช้ g = 10 m/s² ตามที่ข้อสอบนิยม",
+ lessons:[
+ ["2.1","เวกเตอร์",`<div class="scroll"><table><thead><tr><th>ปริมาณสเกลาร์ (มีแต่ขนาด)</th><th>ปริมาณเวกเตอร์ (มีขนาดและทิศ)</th></tr></thead><tbody>
+ <tr><td>มวล เวลา ระยะทาง อัตราเร็ว พลังงาน อุณหภูมิ</td><td>การกระจัด ความเร็ว ความเร่ง แรง โมเมนตัม</td></tr></tbody></table></div>
+ <ul style="margin-top:12px"><li><b>ทิศเดียวกัน</b> บวกกัน · <b>ทิศตรงข้าม</b> ลบกัน · <b>ตั้งฉาก</b> ใช้พีทาโกรัส</li>
+ <li>ผลลัพธ์ของ A กับ B อยู่ในช่วง |A − B| ≤ R ≤ A + B เสมอ</li>
+ <li><b>แตกเวกเตอร์:</b> แรง F ทำมุม θ กับแนวราบ ได้ Fx = F cos θ และ Fy = F sin θ</li></ul>
+ <div class="formula"><div>R² = A² + B² + 2AB cos θ   (θ คือมุมระหว่างสองเวกเตอร์)</div><div>sin 30° = 1/2 · cos 60° = 1/2 · sin 37° ≈ 3/5 · cos 37° ≈ 4/5</div></div>
+ <p class="tip"><b>เทคนิค:</b> สามเหลี่ยม 3–4–5 และ 37°/53° ออกบ่อยมาก เห็นเลข 6–8, 9–12, 12–16 ให้นึกถึงผลลัพธ์ 10, 15, 20 ทันที</p>`],
+ ["2.2","การเคลื่อนที่แนวตรง",`<ul><li><b>ระยะทาง</b> คือความยาวเส้นทางจริง · <b>การกระจัด</b> คือเส้นตรงจากจุดเริ่มถึงจุดสุดท้าย</li>
+ <li>อัตราเร็วเฉลี่ย = ระยะทาง ÷ เวลา · ความเร็วเฉลี่ย = การกระจัด ÷ เวลา · ความเร่ง a = Δv ÷ t</li></ul>
+ <p>สมการเมื่อความเร่งคงที่ (u = ความเร็วต้น, v = ความเร็วปลาย, s = การกระจัด):</p>
+ <div class="formula"><div>v = u + at</div><div>s = ut + ½at²</div><div>v² = u² + 2as</div><div>s = ((u + v) / 2) × t</div></div>
+ <ul><li><b>ตกอิสระ:</b> a = g = 10 m/s² ปล่อยจากหยุดนิ่ง u = 0 · ขว้างขึ้นที่จุดสูงสุด v = 0</li>
+ <li><b>กราฟ x–t:</b> ความชัน = ความเร็ว · <b>กราฟ v–t:</b> ความชัน = ความเร่ง และพื้นที่ใต้กราฟ = การกระจัด</li></ul>
+ <p class="tip"><b>เลือกสมการ:</b> เขียน u, v, a, s, t ที่โจทย์ให้ แล้วเลือกสมการที่ไม่มีตัวที่โจทย์ไม่ได้ให้และไม่ได้ถาม</p>`]
+ ],
+ pass:9,
+ ex:[
+ ["เดินไปทางตะวันออก 3 m แล้วเลี้ยวไปทางเหนือ 4 m จงหาระยะทางและการกระจัด","ระยะทาง 3 + 4 = 7 m · การกระจัด √(3² + 4²) = 5 m"],
+ ["วิ่งรอบสนามวงกลมรัศมี 50 m ครบ 1 รอบ จงหาระยะทางและการกระจัด","ระยะทาง 2π × 50 ≈ 314 m · การกระจัด 0 เพราะกลับจุดเดิม"],
+ ["แรง 6 N และ 8 N กระทำตั้งฉากกัน แรงลัพธ์เท่าไร","√(36 + 64) = 10 N"],
+ ["แรง 5 N และ 12 N แรงลัพธ์มีค่ามากที่สุดและน้อยที่สุดเท่าไร","มากสุด 17 N (ทิศเดียวกัน) · น้อยสุด 7 N (ทิศตรงข้าม)"],
+ ["แรง 20 N ทำมุม 37° กับแนวราบ จงหาองค์ประกอบแนวราบและแนวดิ่ง","Fx = 20 × 4/5 = 16 N · Fy = 20 × 3/5 = 12 N"],
+ ["แรง 10 N สองแรงทำมุม 60° ต่อกัน แรงลัพธ์เท่าไร","R² = 100 + 100 + 2(10)(10)(1/2) = 300 ได้ R = 10√3 ≈ 17.3 N"],
+ ["ข้อใดเป็นปริมาณเวกเตอร์: มวล ความเร็ว เวลา แรง พลังงาน การกระจัด","ความเร็ว แรง และการกระจัด"],
+ ["รถเริ่มจากหยุดนิ่ง เร่ง 2 m/s² นาน 5 s จงหาความเร็วปลายและระยะทาง","v = 0 + 2 × 5 = 10 m/s · s = ½ × 2 × 5² = 25 m"],
+ ["รถวิ่ง 20 m/s เหยียบเบรกจนหยุดใน 4 s จงหาความเร่งและระยะเบรก","a = (0 − 20)/4 = −5 m/s² · s = ((20 + 0)/2) × 4 = 40 m"],
+ ["ปล่อยวัตถุตกอิสระนาน 3 s (g = 10 m/s²) จงหาความเร็วและระยะที่ตก","v = 10 × 3 = 30 m/s · s = ½ × 10 × 3² = 45 m"],
+ ["ขว้างลูกบอลขึ้นตรงๆ ด้วยความเร็ว 20 m/s ขึ้นได้สูงสุดเท่าไร และใช้เวลากี่วินาทีถึงจุดสูงสุด","ที่จุดสูงสุด v = 0 · 0 = 20² − 2(10)s ได้ s = 20 m · 0 = 20 − 10t ได้ t = 2 s"],
+ ["กราฟ v–t: ความเร็วเพิ่มจาก 0 เป็น 10 m/s ใน 5 s แรก แล้วคงที่อีก 5 s จงหาความเร่งช่วงแรกและการกระจัดรวม","a = 10/5 = 2 m/s² · พื้นที่ใต้กราฟ = ½ × 5 × 10 + 10 × 5 = 25 + 50 = 75 m"]
+ ]
+},
+tgat:{
+ title:"เดือน 2 TGAT: Passive voice คำศัพท์ชุด 2 และอุปมาอุปไมย",
+ intro:"ต่อยอดจาก Tenses เดือน 1 ด้วย Passive voice ซึ่งออกทั้งในข้อเติมคำและข้อหาที่ผิด ส่วน TGAT2 เดือนนี้เน้นอุปมาอุปไมย (analogy) ให้แม่นทุกแบบ",
+ lessons:[
+ ["2.1","Passive voice",`<p>ใช้เมื่อสนใจ “สิ่งที่ถูกกระทำ” มากกว่าผู้ทำ หรือไม่รู้ว่าใครทำ รูปหลักคือ <b>be + V3</b> (จะใส่ by + ผู้ทำหรือไม่ก็ได้)</p>
+ <div class="scroll"><table class="stack"><thead><tr><th>Tense</th><th>รูป passive</th><th>ตัวอย่าง</th></tr></thead><tbody>
+ <tr><td><b>Present simple</b></td><td>is/am/are + V3</td><td><i>English is spoken here.</i></td></tr>
+ <tr><td><b>Present continuous</b></td><td>is/am/are being + V3</td><td><i>The road is being repaired.</i></td></tr>
+ <tr><td><b>Present perfect</b></td><td>has/have been + V3</td><td><i>The results have been announced.</i></td></tr>
+ <tr><td><b>Past simple</b></td><td>was/were + V3</td><td><i>The bridge was built in 1990.</i></td></tr>
+ <tr><td><b>Past perfect</b></td><td>had been + V3</td><td><i>The cake had been eaten before we came.</i></td></tr>
+ <tr><td><b>Future / modal</b></td><td>will/can/must + be + V3</td><td><i>The work must be finished today.</i></td></tr></tbody></table></div>
+ <p class="tip" style="margin-top:12px"><b>กับดักที่ออกบ่อย:</b> กริยาที่ไม่มีกรรม เช่น happen, occur, arrive, die, seem, appear ทำเป็น passive ไม่ได้ “It was happened” ผิดเสมอ</p>`],
+ ["2.2","คำศัพท์ชุด 2",`<p>30 คำ ท่องวันละ 5 คำ วันอาทิตย์ทบทวนชุด 1 กับชุด 2 รวมกัน</p>
+ <button class="btn quizBtn" type="button" aria-pressed="false">โหมดทดสอบ: ปิด</button>
+ <div class="vocab" data-voc="2"></div>`],
+ ["2.3","อุปมาอุปไมย (TGAT2)",`<p>หาความสัมพันธ์ของคู่แรกให้ได้ก่อน แล้วแต่งเป็นประโยคสั้นๆ เช่น “กรรไกร <u>ใช้สำหรับ</u> ตัด” จากนั้นเอาประโยคเดียวกันไปลองกับคู่หลัง</p>
+ <div class="scroll"><table><thead><tr><th>ความสัมพันธ์</th><th>ตัวอย่าง</th></tr></thead><tbody>
+ <tr><td>ความหมายเหมือน</td><td>ใหญ่ : โต</td></tr>
+ <tr><td>ความหมายตรงข้าม</td><td>ร้อน : เย็น</td></tr>
+ <tr><td>ส่วนย่อย : ทั้งหมด</td><td>ล้อ : รถ</td></tr>
+ <tr><td>เครื่องมือ : การใช้งาน</td><td>กรรไกร : ตัด</td></tr>
+ <tr><td>อาชีพ : เครื่องมือ</td><td>หมอ : หูฟัง</td></tr>
+ <tr><td>เหตุ : ผล</td><td>ไฟ : ควัน</td></tr>
+ <tr><td>ระดับความเข้ม</td><td>อุ่น : ร้อน</td></tr>
+ <tr><td>สมาชิก : ประเภท</td><td>กุหลาบ : ดอกไม้</td></tr></tbody></table></div>
+ <p class="tip" style="margin-top:12px"><b>เช็กทิศด้วย:</b> ถ้าคู่แรกเป็น ส่วน : ทั้งหมด คู่หลังต้องเรียงแบบเดียวกัน ตัวเลือกที่สลับลำดับ (ทั้งหมด : ส่วน) คือตัวหลอก</p>`]
+ ],
+ pass:12,
+ ex:[
+ ["The bridge ___ (build) in 1990.","was built (past simple passive)"],
+ ["English ___ (speak) in many countries.","is spoken (present simple passive)"],
+ ["The report ___ (write) right now.","is being written (right now = continuous)"],
+ ["The results have already ___ (announce).","been announced (present perfect passive)"],
+ ["The project must ___ (finish) by Friday.","be finished (modal + be + V3)"],
+ ["เปลี่ยนเป็น passive: “Someone stole my bike yesterday.”","My bike was stolen yesterday. (ไม่ต้องใส่ by someone)"],
+ ["ข้อใดถูก: a) The accident was happened at night. b) The accident happened at night.","b เพราะ happen ไม่มีกรรม ทำเป็น passive ไม่ได้"],
+ ["The new system was ___ last month. (implemented / implementing / implement)","implemented (was + V3)"],
+ ["The team needs to ___ the risks before starting. (assess / access / assist)","assess (ประเมิน)"],
+ ["The plan is not ___ because we have no budget. (feasible / flexible / fertile)","feasible (เป็นไปได้)"],
+ ["ร้อน : เย็น = สูง : ?","ต่ำ (ตรงข้าม)"],
+ ["ใบ : ต้นไม้ = หน้า : ?","หนังสือ (ส่วนย่อย : ทั้งหมด)"],
+ ["กรรไกร : ตัด = ปากกา : ?","เขียน (เครื่องมือ : การใช้งาน)"],
+ ["Doctor : Patient = Teacher : ?","Student (ผู้ให้บริการ : ผู้รับบริการ)"],
+ ["อุ่น : ร้อน = เย็น : ?","หนาว (ระดับความเข้มที่มากขึ้น)"],
+ ["7 : 49 = 9 : ?","81 (ยกกำลังสอง)"]
+ ]
+}
+};
+const M = Object.assign({1:C1, 2:C2}, window.MD);
+
+const vocab2 = [["acquire","ได้มา"],["adapt","ปรับตัว"],["allocate","จัดสรร"],["alternative","ทางเลือก"],["anticipate","คาดการณ์"],["assess","ประเมิน"],["capacity","ความจุ ความสามารถ"],["collapse","พังทลาย"],["component","ส่วนประกอบ"],["comprehensive","ครอบคลุม"],["constraint","ข้อจำกัด"],["demonstrate","แสดงให้เห็น"],["derive","ได้มาจาก"],["distinct","แตกต่างชัดเจน"],["enhance","ทำให้ดีขึ้น"],["estimate","ประมาณ"],["expand","ขยาย"],["feasible","เป็นไปได้"],["generate","สร้าง ก่อให้เกิด"],["hypothesis","สมมติฐาน"],["implement","นำไปใช้"],["innovative","เป็นนวัตกรรม"],["interpret","ตีความ"],["minimize","ลดให้น้อยที่สุด"],["obvious","ชัดเจน"],["perspective","มุมมอง"],["precise","แม่นยำ"],["reluctant","ไม่เต็มใจ"],["resolve","แก้ไข ตัดสินใจ"],["ultimately","ในที่สุด"]];
+
+const vocab = [["achieve","บรรลุ"],["adequate","เพียงพอ"],["analyze","วิเคราะห์"],["approach","วิธีการ เข้าใกล้"],["assume","สันนิษฐาน"],["available","มีให้ใช้"],["benefit","ประโยชน์"],["consider","พิจารณา"],["consistent","สม่ำเสมอ"],["contribute","มีส่วนช่วย"],["crucial","สำคัญมาก"],["decline","ลดลง ปฏิเสธ"],["efficient","มีประสิทธิภาพ"],["essential","จำเป็น"],["evaluate","ประเมิน"],["identify","ระบุ"],["impact","ผลกระทบ"],["indicate","บ่งชี้"],["maintain","รักษาไว้"],["obtain","ได้รับ"],["occur","เกิดขึ้น"],["require","ต้องการ"],["significant","สำคัญ มีนัยสำคัญ"],["sufficient","เพียงพอ"],["sustain","ทำให้คงอยู่"],["theory","ทฤษฎี"],["transfer","ย้าย โอน"],["vary","แตกต่างกัน"],["evidence","หลักฐาน"],["factor","ปัจจัย"]];
+
+/* ---------- คลิปสอนแต่ละบท (YouTube) ---------- */
+const VID = {
+ "math1-0":[["ม.ปลายต้องรอด “เซต” EP1 ความหมายและประเภทของเซต","6F-Joy996hI"],["เซต คืออะไร? (Mass Math)","-qr6a2z1GyU"]],
+ "math1-1":[["ตรรกศาสตร์ ม.4 ครบทั้งบท (ครูปุ๋ย PowerMath)","list=PLDmVEJ8jfa3hgnBGGkTehFR5aiyVPwZnb"],["สรุป “สมมูล” เข้าใจง่ายใน 5 นาที","SYwcHDaW3bQ"]],
+ "math1-2":[["สรุปวิธีหาโดเมน เรนจ์","2J9EvthkwZ4"],["วิธีหาโดเมนและเรนจ์แบบเศษส่วน","gibhda6K8S0"]],
+ "python1-0":[["เริ่มเรียนรู้ Python เบื้องต้น ep.1 (print)","vyIO595UkCg"],["ลุยเขียน Python ด่วน ๆ: print input ตัวแปร if-else","_fK7EBXEcH0"]],
+ "python1-1":[["Python เบื้องต้นด้วย Google Colab: ตัวแปร print input","aQBzdL6UAsA"]],
+ "python1-2":[["สอนไพธอน: การใช้ if...else ตรวจสอบเงื่อนไข","nSuskKWbL70"],["สอนเขียน Python Ep 1: if-else-elif","GHu-ZWTUYJ0"]],
+ "tpat31-0":[["ข้อสอบ TPAT3 พาร์ทมิติสัมพันธ์ (OnDemand EP.6)","I6x2HF1sGg0"],["I know PHYSICS: TPAT3 มิติสัมพันธ์","siKOct-XqRQ"]],
+ "tpat31-1":[["หน่วยและการวัด Ep1: หน่วย SI","C7raRBkjeCQ"],["หน่วยและการวัด Ep2: คำอุปสรรคและการเปลี่ยนหน่วย","v1bogmj8iLE"]],
+ "tgat1-0":[["เรียน Tenses ทั้งหมดใน 20 นาที (ครูพี่กิ๊บ)","razwp0ipj3c"],["สรุป Tense ทั้ง 12 ใน 8 นาที","Ge2zIUnGfmQ"]],
+ "tgat1-1":[["10 เทคนิคท่องศัพท์ก่อนสอบ TGAT1","ZlLNFfEjiJ4"],["500 คำศัพท์ TGAT ENG ออกสอบบ่อย","YwcZm3ybHh4"]],
+ "tgat1-2":[["TGAT2 อนุกรมมิติ (ครูเกี๊ยวซ่า)","hfrxCjcaW80"],["ติว TGAT2 อนุกรมมิติ EP.1 (พี่หมอแม็ค)","YTkFQUtWAdU"]],
+ "math2-0":[["สรุปจำนวนจริง: ทฤษฎีบทเศษเหลือ ทฤษฎีบทตัวประกอบ","9IL0hJvxKCc"],["การแยกตัวประกอบพหุนามดีกรีสาม","rP6MldUkucE"]],
+ "math2-1":[["พื้นฐานอสมการ เส้นจำนวนและช่วง (สอนตั้งแต่ 0)","CgEE2pXMpdg"],["ที่มาของ + − + บนเส้นจำนวน","bkzBa10Qm5M"]],
+ "math2-2":[["เทคนิคแก้สมการค่าสัมบูรณ์ คลิปเดียวจบ","KzE6PVOnilY"],["เทคนิคแก้อสมการค่าสัมบูรณ์ คลิปเดียวจบ","jAFrG3IfjVg"]],
+ "python2-0":[["สอน Python เบื้องต้น บทที่ 6 Loops","5u94rRo6cXk"],["while loop กับ for loop ต่างกันยังไง","-LIJeIapp_A"]],
+ "python2-1":[["Python for & while loops ฉบับเต็ม","x8Bh-0g9drQ"]],
+ "python2-2":[["Ep#09 การใช้ Loop For และ While","CTC0I3goFlY"]],
+ "tpat32-0":[["วิธีบวกเวกเตอร์ รวมเวกเตอร์ (Ep10)","h55ClJ-_3Bk"],["หาเวกเตอร์ลัพธ์ด้วยวิธีแตกเวกเตอร์ (Ep14)","jcqZnjsZh2k"]],
+ "tpat32-1":[["สอนทำโจทย์ 5 สูตรหลัก การเคลื่อนที่แนวตรง","C6TFeE_0jJE"],["ติวสรุปฟิสิกส์ ม.4: การเคลื่อนที่แนวตรง","lVO5f5L5vv0"]],
+ "tgat2-0":[["สรุป Passive Voice ใน 5 นาที (ครูพี่วัน)","Fi7YfbwNW7A"],["การใช้ passive voice ทุก tense พร้อมแบบฝึก","GBVHWqpwg_U"]],
+ "tgat2-1":[["Vocab 1,000+ คำ ออกสอบบ่อย TGAT Eng","-bNXmUqj2U0"],["แตกศัพท์ Vocab + เทคนิค Reading TGAT1","V-APlsqz0fQ"]],
+ "tgat2-2":[["เทคนิคทำอุปมาอุปไมยภาพ TGAT2","EKbkMV-Z_Pc"],["TGAT2 พาร์ตความสามารถทางเหตุผล ตะลุยโจทย์","QbjZ7wcEJVE"]]
+};
+Object.assign(VID, window.MV);
+const LISTS = {
+ math:["ติวคณิต ม.4 (เพลย์ลิสต์)","PLmxYBEigCE--E06fs9CXzcD8eOgXIxZGa"],
+ tpat3:["ติวฟรี TPAT3 ความถนัดวิศวะ (เพลย์ลิสต์)","PLoOyp5APa0USZ4f2axR19VpSEHC8_RvtH"],
+ tgat:["ติวฟรี TGAT ครบทุกพาร์ท (เพลย์ลิสต์)","PLoOyp5APa0UREAGi8NgrRTGsvEMHfj_Sp"]
+};
+const QSUF = {math:" ม.4", python:" python ภาษาไทย", tpat3:" TPAT3 ฟิสิกส์", tgat:" TGAT"};
+const yt = id => id.startsWith("list=") ? `https://www.youtube.com/playlist?${id}` : `https://www.youtube.com/watch?v=${id}`;
+const vids = (k,m,i,t) => `<div class="vids"><h4>คลิปสอนบทนี้</h4>${(VID[`${k}${m}-${i}`]||[]).map(([n,id])=>`<a class="vid" href="${yt(id)}" target="_blank" rel="noopener"><i></i><span>${n}<small>${id.startsWith("list=")?"เพลย์ลิสต์ YouTube":"YouTube"}</small></span></a>`).join("")}<a class="more" href="https://www.youtube.com/results?search_query=${encodeURIComponent(t+QSUF[k])}" target="_blank" rel="noopener">ค้นคลิปเรื่องนี้เพิ่มบน YouTube</a></div>`;
+
+const checks = {
+ 1:[["math","อ่านบท 1.1–1.3 ครบ"],["math","ทำแบบฝึก 16 ข้อ ถูกอย่างน้อย 12 ข้อ"],
+  ["python","ติดตั้งหรือเปิดตัวรันโค้ดออนไลน์ได้"],["python","เขียนแบบฝึก 8 ข้อให้รันได้จริง"],["python","มินิโปรเจกต์เครื่องคิดเลขเสร็จและเก็บไฟล์ไว้"],
+  ["tpat3","ทำแบบฝึก 12 ข้อ ถูกอย่างน้อย 9 ข้อ"],
+  ["tgat","จำคำศัพท์ชุด 1 ครบ 30 คำ"],["tgat","ทำแบบฝึก 16 ข้อ ถูกอย่างน้อย 12 ข้อ"]],
+ 2:[["math","อ่านบท 2.1–2.3 ครบ"],["math","ทำแบบฝึก 16 ข้อ ถูกอย่างน้อย 12 ข้อ"],
+  ["python","เขียนแบบฝึก 8 ข้อให้รันได้จริง"],["python","มินิโปรเจกต์เกมทายเลขเสร็จและเก็บไฟล์ไว้"],["python","สมัคร programming.in.th และทำโจทย์ข้อง่าย 3 ข้อ"],
+  ["tpat3","ทำแบบฝึก 12 ข้อ ถูกอย่างน้อย 9 ข้อ"],
+  ["tgat","จำคำศัพท์ชุด 2 ครบ 30 คำ (ทบทวนชุด 1 ด้วย)"],["tgat","ทำแบบฝึก 16 ข้อ ถูกอย่างน้อย 12 ข้อ"]]
+};
+Object.assign(checks, window.MC);
+const MS = Object.keys(M).map(Number);           // เดือนที่มีเนื้อหา
+const LAST = Math.max(...MS);
+const V = Object.assign({1:vocab, 2:vocab2}, window.MVOC);
+
+/* ---------- storage ---------- */
+let st = {};
+try { st = JSON.parse(localStorage.getItem("cedt-plan-v1")) || {}; } catch(e) {}
+/* เก็บในบัญชี (db) ด้วย เปิดจากเครื่องไหนก็เห็น ถ้าเข้าไม่ถึงจะใช้สำเนาในเบราว์เซอร์นี้ */
+let dbRef = null, syncT = 0, busy = false, again = false, lastSent = "";
+const snapOf = () => JSON.stringify({ex:st.ex||{},ck:st.ck||{},qb:st.qb||{},mc:st.mc||{},cur:st.cur??null,month:st.month??null});
+const push = async () => {
+  syncT = 0;
+  if (!dbRef) return;
+  if (busy) { again = true; return; }
+  const body = snapOf(); if (body === lastSent) return;
+  busy = true;
+  try { await dbRef.set(JSON.parse(body)); lastSent = body; } catch(e) {}
+  busy = false;
+  if (again) { again = false; push(); }
+};
+const save = () => { try { localStorage.setItem("cedt-plan-v1", JSON.stringify(st)); } catch(e) {} if (dbRef) { clearTimeout(syncT); syncT = setTimeout(push, 600); } };
+st.ex = st.ex || {}; st.ck = st.ck || {}; st.mc = st.mc || {};
+const exKey = (k,m,i) => m === 1 ? `${k}-${i}` : `${k}-m${m}-${i}`;   // เดือน 1 ใช้คีย์เดิม
+/* ตัวเลือก ก ข ค ง ของแบบฝึกรายเดือน (ข้อมูลใน months/exmc.js) */
+const EXC = window.EXC || {}, exOpt = (k,m,i) => (EXC[`${k}-${m}`] || [])[i];
+const exEsc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const exPerm = seed => { let x = seed * 0x9E3779B9 | 0; const rnd = () => { x = x + 0x6D2B79F5 | 0; let t = Math.imul(x ^ x >>> 15, 1 | x); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; const a = [0,1,2,3]; for (let j=3;j>0;j--){ const r = Math.floor(rnd()*(j+1)); [a[j],a[r]]=[a[r],a[j]]; } return a; };
+const exMC = (k,m,i) => { const c = exOpt(k,m,i); if (!c) return ""; return `<div class="mc exmc" data-key="ex:${exKey(k,m,i)}">` + exPerm(m*97 + i*13 + keys.indexOf(k)*7 + 1).map((o,j)=>`<button type="button" data-o="${o}"><b>${"กขคง"[j]}.</b><span>${exEsc(c[o])}</span></button>`).join("") + `</div>`; };
+/* จำคำตอบ ก ข ค ง: st.mc[key] = ตัวเลือกที่กด (0 = ถูก), null = ยังไม่ตอบ */
+const mcRes = (ex, ok) => `<p class="mc-res${ex?" exmc-res":""}" style="color:${ok?"#23895a":ex?"#d64545":"#c8487a"}">${ok?"ถูกต้อง":ex?"ยังไม่ถูก ดูเฉลยด้านล่าง":"ยังไม่ถูก ดูวิธีทำด้านล่าง"} <button type="button" class="retry">ทำใหม่</button></p>`;
+const paintMC = box => { const ch = st.mc[box.dataset.key], on = typeof ch === "number", nx = box.nextElementSibling; if (nx && nx.classList.contains("mc-res")) nx.remove(); box.querySelectorAll("button").forEach(x => { x.disabled = on; x.classList.toggle("right", on && x.dataset.o === "0"); x.classList.toggle("wrong", on && ch !== 0 && +x.dataset.o === ch); }); if (on) box.insertAdjacentHTML("afterend", mcRes(box.classList.contains("exmc"), ch === 0)); };
+const paintAll = root => (root || document).querySelectorAll(".mc[data-key]").forEach(paintMC);
+const ckKey = (m,i) => m === 1 ? `${i}` : `m${m}-${i}`;
+const cur = () => MS.includes(st.cur) ? st.cur : 1;
+
+const $ = s => document.querySelector(s);
+const color = k => k === "rev" ? "#8a7a80" : S[k].c;
+const label = k => k === "rev" ? "ทบทวน" : S[k].name;
+
+/* ---------- nav ---------- */
+const views = [["home","หน้าแรก",null],...keys.map(k=>[k,S[k].name,S[k].c]),["bank","คลังโจทย์",null],["checklist","เช็กลิสต์",null]];
+$("#nav").innerHTML = views.map(([id,n,c]) => `<a href="#${id}" data-v="${id}">${c?`<i style="--c:${c}"></i>`:""}${n}</a>`).join("");
+const mtabs = (base, m) => `<div class="toc mt">${MS.map(x=>`<a href="#${base}-${x}"${x===m?' aria-current="page"':""}>เดือน ${x}</a>`).join("")}</div>`;
+
+/* ---------- home ---------- */
+$("#metro").innerHTML = months.map((m,i) => `<button class="stn" type="button" data-m="${i}" aria-pressed="false"><b>${i+1}</b><small>${mnames[i]}</small></button>`).join("");
+const showMonth = i => {
+  const n = i + 1, has = MS.includes(n);
+  document.querySelectorAll(".stn").forEach(b => b.setAttribute("aria-pressed", b.dataset.m == i));
+  $("#month").innerHTML = `<h3>เดือน ${n} · ${mnames[i]} ${i===0?"2569":"2570"}${has?" · มีบทเรียนแล้ว":""}</h3>` +
+    keys.map((k,j) => `<div class="mcell" style="--c:${S[k].c}"><span>${S[k].full}</span>${months[i][j]}</div>`).join("") +
+    (has ? `<div class="go">${keys.map(k=>`<a class="btn" href="#${k}-${n}">เรียน${S[k].name}เดือน ${n}</a>`).join("")}</div>`
+         : `<p class="note">${n===11?"คณิตจบครบทุกบทของ A-Level คณิต 1 ในเดือนนี้ ":""}${n===12?"เดือนนี้ใช้ทำข้อสอบเก่าและทบทวนจุดอ่อน ":""}เนื้อหาละเอียดของเดือนนี้ยังไม่มี ทำเดือนก่อนหน้าให้ครบแล้วขอจาก Claude</p>`);
+  st.month = i; save();
+};
+$("#metro").addEventListener("click", e => { const b = e.target.closest(".stn"); if (b) showMonth(+b.dataset.m); });
+showMonth(st.month ?? cur() - 1);
+
+const total = hrs.reduce((a,[,h])=>a+h,0);
+$("#hours").innerHTML = hrs.map(([k,h]) => `<div style="--c:${color(k)};width:${h/total*100}%" title="${label(k)} ${h} ชม.">${h}</div>`).join("");
+$("#legend").innerHTML = hrs.map(([k,h]) => `<span style="--c:${color(k)}">${label(k)} ${h} ชม.</span>`).join("");
+const cell = v => { if(!v) return "<td>—</td>"; const [k,t] = v.split(":"); return `<td><span class="chip" style="--c:${color(k)}">${t || S[k].name}</span></td>`; };
+$("#week tbody").innerHTML = week.map(([d,...c]) => `<tr><td><b>${d}</b></td>${c.map(cell).join("")}</tr>`).join("");
+const subjCards = () => { const m = cur(); $("#subjCards").innerHTML = keys.map((k,j) => `<a href="#${k}-${m}" style="display:block;padding:14px 16px;border-radius:14px;background:${S[k].c};color:${S[k].dk?"#1d1418":"#fff"};text-decoration:none;font:700 20px Anuphan,sans-serif">${S[k].name}<span style="display:block;font:400 14px 'IBM Plex Sans Thai',sans-serif;opacity:.9">เดือน ${m}: ${months[m-1][j]}</span></a>`).join(""); };
+
+/* ---------- subject pages ---------- */
+$("#subjects").innerHTML = MS.map(m => keys.map(k => {
+  const s = S[k], c = M[m][k], p = `${k}${m}`;
+  const ids = [...c.lessons.map((l,i)=>[`${p}-l${i}`,`บท ${l[0]} ${l[1]}`]), [`${p}-ex`,"แบบฝึก + เฉลย"]];
+  if (c.project) ids.push([`${p}-proj`,"มินิโปรเจกต์"]);
+  return `<section class="view ${s.dk?"dk-c tp":""}" id="v-${k}-${m}" hidden style="--c:${s.c}">
+  <div class="band shead ${s.dk?"dk":""}"><div class="wrap">
+    ${mtabs(k, m)}
+    <span class="tag">${s.full} · เดือน ${m}</span>
+    <h1>${c.title.replace(/^เดือน \d+ [^:]+: /,"")}</h1>
+    <p>${c.intro}</p>
+    ${LISTS[k]?`<p class="plist"><a href="${yt("list="+LISTS[k][1])}" target="_blank" rel="noopener">▶ ${LISTS[k][0]}</a></p>`:""}
+    <div class="toc">${ids.map(([id,t])=>`<a href="#${k}-${m}" data-jump="${id}">${t}</a>`).join("")}</div>
+  </div></div>
+  <div class="band"><div class="layout">
+    ${c.lessons.map((l,i)=>`<article class="lesson" id="${p}-l${i}"><span class="no">บทที่ ${l[0]}</span><h3>${l[1]}</h3>${l[2]}${vids(k,m,i,l[1])}</article>`).join("")}
+    <section class="ex" id="${p}-ex">
+      <h2>แบบฝึก${s.name} เดือน ${m}</h2>
+      <p style="margin-top:8px">${c.ex.some((_,i)=>exOpt(k,m,i)) ? "กดเลือกคำตอบ ก ข ค ง แล้วรู้ผลทันที ตอบถูกจะติ๊ก “ทำถูก” ให้อัตโนมัติ ข้อที่ไม่มีตัวเลือกให้ทำในสมุดก่อน แล้วกด “ดูเฉลย”" : "ทำในสมุดก่อน แล้วกด “ดูเฉลย” ทีละข้อ ติ๊ก “ทำถูก” เมื่อคำตอบตรง"}${c.exNote?` · ${c.exNote}`:""}</p>
+      <div class="score"><b data-score="${p}">0/${c.ex.length}</b><div class="meter"><i data-bar="${p}"></i></div><span data-msg="${p}"></span></div>
+      <ol class="qs">${c.ex.map(([q,a],i)=>`<li><div class="q"><span>${exOpt(k,m,i) ? q.replace(/\s*\((?:[^()]*\/){2,}[^()]*\)/,"") : q}</span></div>${exMC(k,m,i)}<div class="qrow"><label class="ok"><input type="checkbox" data-ex="${exKey(k,m,i)}" data-p="${k}|${m}"> ทำถูก</label><details><summary>ดูเฉลย</summary><div class="ans">${a}</div></details></div></li>`).join("")}</ol>
+    </section>
+    ${c.project?`<section class="proj" id="${p}-proj"><h2>${c.project.t}</h2><p style="margin-top:8px">${c.project.d}</p><details><summary>ดูเฉลยมินิโปรเจกต์</summary><div class="ans">${c.project.a}</div></details></section>`:""}
+    <p style="text-align:center;display:flex;flex-wrap:wrap;gap:8px;justify-content:center"><a class="btn ghost" href="#checklist-${m}">ไปเช็กลิสต์เดือน ${m}</a>${M[m+1]?`<a class="btn" href="#${k}-${m+1}">ไป${s.name}เดือน ${m+1}</a>`:""}</p>
+  </div></div>
+</section>`;
+}).join("")).join("");
+
+/* exercise scores */
+const score = (k,m) => {
+  const c = M[m][k], p = `${k}${m}`, n = c.ex.length, ok = c.ex.filter((_,i)=>st.ex[exKey(k,m,i)]).length;
+  $(`[data-score="${p}"]`).textContent = `${ok}/${n}`;
+  $(`[data-bar="${p}"]`).style.width = ok/n*100 + "%";
+  $(`[data-msg="${p}"]`).textContent = ok >= c.pass ? `ผ่านแล้ว (เป้าหมาย ${c.pass} ข้อ)` : `เป้าหมายอย่างน้อย ${c.pass} ข้อ (70%)`;
+};
+document.querySelectorAll("[data-ex]").forEach(cb => {
+  cb.checked = !!st.ex[cb.dataset.ex];
+  cb.addEventListener("change", () => { st.ex[cb.dataset.ex] = cb.checked; save(); const [k,m] = cb.dataset.p.split("|"); score(k,+m); });
+});
+MS.forEach(m => keys.forEach(k => score(k,m)));
+paintAll(document.getElementById("subjects"));
+document.getElementById("subjects").addEventListener("click", e => {
+  const r = e.target.closest(".exmc-res .retry");
+  if (r) { const li = r.closest("li"), box = li.querySelector(".exmc"); st.mc[box.dataset.key] = null; save(); paintMC(box); li.querySelector("details").open = false; box.querySelector("button")?.focus(); return; }
+  const b = e.target.closest(".exmc button"); if (!b) return;
+  const box = b.parentElement, li = b.closest("li"), ok = b.dataset.o === "0";
+  st.mc[box.dataset.key] = +b.dataset.o; save(); paintMC(box);
+  const cb = li.querySelector("[data-ex]");
+  if (ok && cb && !cb.checked) { cb.checked = true; st.ex[cb.dataset.ex] = true; save(); const [k,m] = cb.dataset.p.split("|"); score(k,+m); }
+  li.querySelector("details").open = true;
+});
+
+/* vocab */
+document.querySelectorAll("[data-voc]").forEach(vb => {
+  vb.innerHTML = V[vb.dataset.voc].map(([w,m]) => `<button type="button"><b lang="en">${w}</b><span>${m}</span></button>`).join("");
+  vb.addEventListener("click", e => { const b = e.target.closest("button"); if (b) b.classList.toggle("show"); });
+});
+document.querySelectorAll(".quizBtn").forEach(btn => btn.addEventListener("click", () => {
+  const vb = btn.nextElementSibling, on = vb.classList.toggle("quiz");
+  vb.querySelectorAll(".show").forEach(b=>b.classList.remove("show"));
+  btn.setAttribute("aria-pressed", on);
+  btn.textContent = "โหมดทดสอบ: " + (on ? "เปิด" : "ปิด");
+}));
+
+/* copy buttons */
+document.addEventListener("click", async e => {
+  const b = e.target.closest(".copy"); if (!b) return;
+  try { await navigator.clipboard.writeText(b.nextElementSibling.textContent); b.textContent = "คัดลอกแล้ว"; }
+  catch(err) { b.textContent = "คัดลอกไม่ได้"; }
+  setTimeout(()=>b.textContent="คัดลอก",1500);
+});
+
+/* progress bars: แบบฝึกที่ติ๊กทำถูก + เช็กลิสต์ */
+const monthStat = m => {
+  let done = 0, all = 0;
+  if (M[m]) keys.forEach(k => { const ex = M[m][k].ex; all += ex.length; done += ex.filter((_,i)=>st.ex[exKey(k,m,i)]).length; });
+  if (checks[m]) { all += checks[m].length; done += checks[m].filter((_,i)=>st.ck[ckKey(m,i)]).length; }
+  return [done, all];
+};
+const pct = ([d,a]) => a ? Math.round(d/a*100) : 0;
+const yearStat = () => months.reduce(([d,a],_,i) => { const [x,y] = monthStat(i+1); return [d+x, a+y]; }, [0,0]);
+const renderProg = () => {
+  const ys = yearStat(), yp = pct(ys);
+  $("#yrPct").textContent = yp + "%";
+  $("#yrBar").style.width = yp + "%";
+  $("#yrMeter").setAttribute("aria-valuenow", yp);
+  $("#yrDetail").textContent = `${ys[0]}/${ys[1]} รายการ`;
+  $("#mprog").innerHTML = months.map((_,i) => {
+    const m = i+1, s = monthStat(m), p = pct(s);
+    return `<li><a href="#checklist-${m}" class="${p===100?"done":""}" aria-label="เดือน ${m} ทำแล้ว ${p} เปอร์เซ็นต์"><span>เดือน ${m} · ${mnames[i]}</span><div class="meter"><i style="width:${p}%"></i></div><b>${p}%</b></a></li>`;
+  }).join("") + (() => { const [d,a] = bkAll(); if (!a) return ""; const p = Math.round(d/a*100);
+    return `<li><a href="#bank" aria-label="คลังโจทย์ทำแล้ว ${p} เปอร์เซ็นต์"><span>คลังโจทย์ (${a} ข้อ)</span><div class="meter"><i style="width:${p}%;background:#2f62d0"></i></div><b>${p}%</b></a></li>`; })();
+};
+const ckProg = m => {
+  const mp = pct(monthStat(m)), yp = pct(yearStat());
+  $("#ckProg").innerHTML = `<div><span>เดือน ${m} ทั้งหมด</span><div class="meter"><i style="width:${mp}%"></i></div><b>${mp}%</b></div>` +
+    `<div><span>รวมทั้งปี</span><div class="meter"><i style="width:${yp}%;background:linear-gradient(90deg,#c8487a,#2f62d0)"></i></div><b>${yp}%</b></div>`;
+};
+
+/* ---------- คลังโจทย์ ---------- */
+st.qb = st.qb || {};
+const QB = window.QB, LVN = ["","ง่าย","กลาง","ยาก"];
+const yt2 = id => "https://www.youtube.com/" + (id.startsWith("list=") ? "playlist?" + id : "watch?v=" + id);
+const REAL = {
+  math:[["ข้อสอบ A-Level คณิตศาสตร์ประยุกต์ 1 ปี 69 พร้อมเฉลย (PDF จาก mytcas)","https://assets.mytcas.com/69/answer/tcas69-math1-a-level.pdf"],
+        ["โครงสร้างและตัวอย่างข้อสอบ A-Level คณิต 1 (mytcas)","https://www.mytcas.com/blueprint/a-level-61-math1/"],
+        ["รวมข้อสอบ A-Level ทุกวิชาพร้อมเฉลย ปี 69 (mytcas)","https://www.mytcas.com/answers-t69/"],
+        ["คลิปเฉลยข้อสอบจริง คณิต 1 ปี 68","https://www.youtube.com/watch?v=3xnVPg1FcxY"],
+        ["คลิปเฉลยข้อสอบจริง คณิต 1 ปี 67 (ข้อ 16–30)","https://www.youtube.com/watch?v=54pczaUjDEU"],
+        ["เพลย์ลิสต์เฉลยคณิต 1 ปี 66 ครบทุกข้อ",yt2("list=PLFqtLzgWL-pS9SiDjSvyvdeOATxvBFDGo")]],
+  python:[["programming.in.th โจทย์ภาษาไทยพร้อมระบบตรวจอัตโนมัติ","https://programming.in.th"],
+          ["Python 101 Workbook ภาควิศวกรรมคอมพิวเตอร์ จุฬาฯ (PDF แบบฝึกหัด)","https://www.cp.eng.chula.ac.th/books/wp-content/uploads/sites/5/2018/08/python101_workbook_v1.0.2.pdf"],
+          ["เนื้อหา Python 101 ของภาควิชาฯ จุฬา","https://www.cp.eng.chula.ac.th/~somchai/python101/00-03.html"]],
+  tpat3:[["โครงสร้างและตัวอย่างข้อสอบ TPAT3 (mytcas)","https://www.mytcas.com/blueprint/tpat3-30/"],
+         ["คลิปเฉลย TPAT3 ธ.ค. 66 ครบทุกข้อ","https://www.youtube.com/watch?v=LjRWSF_vLaY"],
+         ["คลิปเฉลย TPAT3 ธ.ค. 65 ครบทุกข้อ","https://www.youtube.com/watch?v=WoiWWm3DGCM"],
+         ["เพลย์ลิสต์เฉลยข้อสอบ TPAT3 ปี 66",yt2("list=PLTHKTmpmhqr5KxknRcugaE3W6kDbHf--L")],
+         ["ข้อสอบ A-Level ฟิสิกส์ ปี 69 พร้อมเฉลย (ใช้ฝึกพาร์ทฟิสิกส์)","https://assets.mytcas.com/69/answer/tcas69-phy-a-level.pdf"],
+         ["ข้อสอบ A-Level เคมี ปี 69 พร้อมเฉลย (ใช้ฝึกพาร์ทเคมี)","https://assets.mytcas.com/69/answer/tcas69-chem-a-level.pdf"]],
+  tgat:[["โครงสร้างและตัวอย่างข้อสอบ TGAT1 ภาษาอังกฤษ (mytcas)","https://www.mytcas.com/blueprint/tgat1-91/"],
+        ["โครงสร้างและตัวอย่างข้อสอบ TGAT2 การคิดอย่างมีเหตุผล (mytcas)","https://www.mytcas.com/blueprint/tgat2-92/"],
+        ["โครงสร้างและตัวอย่างข้อสอบ TGAT3 สมรรถนะการทำงาน (mytcas)","https://www.mytcas.com/blueprint/tgat3-93/"],
+        ["คลิปข้อสอบจริง TGAT ENG 65 พร้อมเฉลย","https://www.youtube.com/watch?v=IS8Iji5e5K8"],
+        ["คลิปข้อสอบ TGAT ENG 62 พร้อมเฉลย","https://www.youtube.com/watch?v=MWJrr9Hu-2M"],
+        ["คลิปเฉลยข้อสอบจริง TGAT2 ด้านตัวเลข ปี 67","https://www.youtube.com/watch?v=lOVmmX1amdE"],
+        ["คลิปลองทำ TGAT3 จาก blueprint ทปอ.","https://www.youtube.com/watch?v=wjmY7KXROR4"]]
+};
+const qbKey = (k,i) => `${k}-${i}`;
+/* ตัวเลือก ก ข ค ง: QC[k][i] = [ถูก, ผิด, ผิด, ผิด] สลับตำแหน่งแบบคงที่ต่อข้อ */
+const QC = window.QC, TH = "กขคง";
+const escT = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const perm = (i,n) => { let x = (i + 1) * 0x9E3779B9 | 0; const rnd = () => { x = x + 0x6D2B79F5 | 0; let t = Math.imul(x ^ x >>> 15, 1 | x); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; const a = [...Array(n).keys()]; for (let j=n-1;j>0;j--){ const r = Math.floor(rnd()*(j+1)); [a[j],a[r]]=[a[r],a[j]]; } return a; };
+const mcHTML = (k,i) => { const c = QC[k] && QC[k][i]; if (!c) return ""; const p = c[4]; return (p ? `<p class="mc-p">${escT(p)}</p>` : "") + `<div class="mc${p ? " code" : ""}" data-k="${k}" data-key="${qbKey(k,i)}">` + perm(i,4).map((o,j)=>`<button type="button" data-o="${o}"><b>${TH[j]}.</b><span>${escT(c[o])}</span></button>`).join("") + `</div>`; };
+const bkDone = k => QB[k].filter((_,i)=>st.qb[qbKey(k,i)]).length;
+const bkAll = () => keys.reduce(([d,a],k)=>[d+bkDone(k), a+QB[k].length],[0,0]);
+let bkSub = "math", bkOrder = null;
+const topicOf = (k,m) => M[m] ? `เดือน ${m}: ${M[m][k].title.replace(/^เดือน \d+ [^:]+: /,"")}` : `เดือน ${m}`;
+const bkStat = () => {
+  const n = QB[bkSub].length, d = bkDone(bkSub), p = n ? Math.round(d/n*100) : 0;
+  $("#bkPct").textContent = p + "%"; $("#bkBar").style.width = p + "%";
+  $("#bkCount").textContent = `ทำถูกแล้ว ${d}/${n} ข้อ`;
+};
+const bkList = () => {
+  const k = bkSub, lv = +$("#bkLv").value, mm = +$("#bkM").value, hide = $("#bkHide").checked;
+  let idx = QB[k].map((_,i)=>i);
+  if (bkOrder && bkOrder.length === idx.length) idx = bkOrder;
+  idx = idx.filter(i => { const [m,l] = QB[k][i]; return (!lv || l === lv) && (!mm || m === mm) && !(hide && st.qb[qbKey(k,i)]); });
+  $("#bkList").innerHTML = idx.map(i => { const [m,l,q,a] = QB[k][i]; return `<li value="${i+1}"><div class="meta"><span class="lv lv${l}">${LVN[l]}</span><span class="src">${topicOf(k,m)}</span></div><div class="q"><span>${QC[k]&&QC[k][i] ? q.replace(/\s*\((?:[^()]*\/){2,}[^()]*\)/,"") : q}</span></div>${mcHTML(k,i)}<div class="qrow"><label class="ok"><input type="checkbox" data-qb="${qbKey(k,i)}"${st.qb[qbKey(k,i)]?" checked":""}> ทำถูก</label><details><summary>ดูเฉลยและวิธีทำ</summary><div class="ans"><p class="ans-h">คำตอบ</p>${a}${window.QX[k][i+1] ? `<div class="how"><p class="ans-h">วิธีทำ / อธิบาย</p><p>${window.QX[k][i+1]}</p></div>` : ""}</div></details></div></li>`; }).join("");
+  paintAll($("#bkList"));
+  $("#bkEmpty").hidden = idx.length > 0;
+  $("#bkShown").textContent = `แสดง ${idx.length} ข้อ`;
+};
+const showBank = k => {
+  bkSub = keys.includes(k) ? k : bkSub;
+  const s = S[bkSub];
+  document.getElementById("v-bank").style.setProperty("--c", s.c);
+  $("#bkTabs").innerHTML = keys.map(x=>`<a href="#bank-${x}"${x===bkSub?' aria-current="page"':""} style="--c:${S[x].c}">${S[x].name} (${QB[x].length})</a>`).join("");
+  $("#bkTitle").textContent = `คลังโจทย์${s.name}`;
+  const ms = [...new Set(QB[bkSub].map(q=>q[0]))].sort((a,b)=>a-b);
+  $("#bkM").innerHTML = `<option value="0">ทุกบท</option>` + ms.map(m=>`<option value="${m}">${topicOf(bkSub,m)}</option>`).join("");
+  $("#bkReal").innerHTML = REAL[bkSub].map(([t,u])=>`<li><a href="${u}" target="_blank" rel="noopener">${t}</a></li>`).join("");
+  bkOrder = null; bkStat(); bkList();
+};
+["#bkLv","#bkM","#bkHide"].forEach(s => $(s).addEventListener("change", bkList));
+$("#bkShuffle").addEventListener("click", () => { const a = QB[bkSub].map((_,i)=>i); for (let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} bkOrder = a; bkList(); });
+$("#bkList").addEventListener("click", e => {
+  const b = e.target.closest(".mc button"); if (!b) return;
+  const box = b.parentElement, li = b.closest("li"), ok = b.dataset.o === "0";
+  st.mc[box.dataset.key] = +b.dataset.o; save(); paintMC(box);
+  const cb = li.querySelector("[data-qb]");
+  if (ok) { cb.checked = true; st.qb[cb.dataset.qb] = true; save(); bkStat(); }
+  li.querySelector("details").open = true;
+});
+$("#bkList").addEventListener("click", e => {
+  const r = e.target.closest(".retry"); if (!r) return;
+  const li = r.closest("li");
+  const box = li.querySelector(".mc"); st.mc[box.dataset.key] = null; save(); paintMC(box);
+  li.querySelector("details").open = false;
+  li.querySelector(".mc button")?.focus();
+});
+$("#bkReset").addEventListener("click", () => { document.querySelectorAll("#bkList .mc[data-key]").forEach(b => { st.mc[b.dataset.key] = null; }); save(); bkList(); });
+$("#bkList").addEventListener("change", e => { const cb = e.target.closest("[data-qb]"); if (!cb) return; st.qb[cb.dataset.qb] = cb.checked; save(); bkStat(); if ($("#bkHide").checked) bkList(); });
+
+/* checklist */
+const ckCount = m => { $("#ckCount").textContent = `${checks[m].filter((_,i)=>st.ck[ckKey(m,i)]).length}/${checks[m].length}`; ckProg(m); };
+const showChecks = m => {
+  $("#ckTitle").textContent = `เช็กลิสต์เดือน ${m}`;
+  $("#ckLead").textContent = `ติ๊กทีละข้อเมื่อทำเสร็จ ครบทุกข้อแล้ว${M[m+1]?`ไปต่อเดือน ${m+1} ได้เลย`:m===12?`คุณเรียนครบแผน 12 เดือนแล้ว ต่อด้วยฝึกข้อสอบเก่าและทำพอร์ต`:`ขอเนื้อหาเดือน ${m+1} จาก Claude ได้เลย`} (${dbRef ? "ติ๊กบันทึกไว้ในบัญชีของคุณ เปิดจากเครื่องไหนก็เห็น" : "ติ๊กและคำตอบจำไว้ในเบราว์เซอร์นี้ เปิดจากเครื่องอื่นจะเริ่มใหม่"})`;
+  $("#ckTabs").innerHTML = mtabs("checklist", m);
+  $("#checks").innerHTML = checks[m].map(([k,t],i) => `<li><label><input type="checkbox" data-ck="${ckKey(m,i)}"><span class="chip" style="--c:${S[k].c}">${S[k].name}</span><span>${t}</span></label></li>`).join("");
+  document.querySelectorAll("[data-ck]").forEach(cb => {
+    cb.checked = !!st.ck[cb.dataset.ck];
+    cb.addEventListener("change", () => { st.ck[cb.dataset.ck] = cb.checked; save(); ckCount(m); });
+  });
+  ckCount(m);
+};
+
+/* routing: #home · #math (เดือนล่าสุดที่เปิด) · #math-2 · #checklist-2 */
+const route = () => {
+  const h = location.hash.slice(1) || "home";
+  const bm = h.match(/^bank(?:-(\w+))?$/);
+  if (bm) {
+    document.querySelectorAll(".view").forEach(s => s.hidden = s.id !== "v-bank");
+    showBank(bm[1]);
+    document.querySelectorAll("#nav a").forEach(a => a.dataset.v === "bank" ? a.setAttribute("aria-current","page") : a.removeAttribute("aria-current"));
+    window.scrollTo(0,0);
+    return;
+  }
+  const r = h.match(/^(math|python|tpat3|tgat|checklist)(?:-(\d+))?$/);
+  let base = "home", m = cur();
+  if (r) { base = r[1]; if (r[2] && MS.includes(+r[2])) { m = +r[2]; st.cur = m; save(); } }
+  const vid = base === "home" || base === "checklist" ? `v-${base}` : `v-${base}-${m}`;
+  document.querySelectorAll(".view").forEach(s => s.hidden = s.id !== vid);
+  if (base === "checklist") showChecks(m);
+  if (base === "home") { subjCards(); renderProg(); }
+  document.querySelectorAll("#nav a").forEach(a => a.dataset.v === base ? a.setAttribute("aria-current","page") : a.removeAttribute("aria-current"));
+  document.querySelector(`#nav a[data-v="${base}"]`)?.scrollIntoView({block:"nearest",inline:"nearest"});
+  window.scrollTo(0,0);
+};
+addEventListener("hashchange", route);
+document.addEventListener("click", e => {
+  const a = e.target.closest("[data-jump]"); if (!a) return;
+  e.preventDefault(); document.getElementById(a.dataset.jump)?.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
+});
+route();
+
+/* ---------- บันทึกในบัญชี: ซิงก์ติ๊กข้ามเครื่อง ---------- */
+const ckMonth = () => { const r = location.hash.match(/^#checklist-(\d+)$/); return r && MS.includes(+r[1]) ? +r[1] : cur(); };
+const shown = id => !document.getElementById(id).hidden;
+const refresh = () => {
+  document.querySelectorAll("[data-ex]").forEach(cb => { cb.checked = !!st.ex[cb.dataset.ex]; });
+  MS.forEach(m => keys.forEach(k => score(k,m)));
+  document.querySelectorAll("[data-ck]").forEach(cb => { cb.checked = !!st.ck[cb.dataset.ck]; });
+  document.querySelectorAll("[data-qb]").forEach(cb => { cb.checked = !!st.qb[cb.dataset.qb]; });
+  paintAll();
+  if (shown("v-checklist")) ckCount(ckMonth());
+  if (shown("v-bank")) { bkStat(); if ($("#bkHide").checked) bkList(); }
+  if (shown("v-home")) { subjCards(); renderProg(); }
+};
+const norm = d => JSON.stringify({ex:d.ex||{},ck:d.ck||{},qb:d.qb||{},mc:d.mc||{},cur:d.cur??null,month:d.month??null});
+const merge = d => {
+  ["ex","ck","qb","mc"].forEach(k => { const r = d[k]; st[k] = Object.assign({}, st[k] || {}, r && typeof r === "object" ? r : {}); });
+  if (typeof d.cur === "number") st.cur = d.cur;
+  if (typeof d.month === "number") st.month = d.month;
+  try { localStorage.setItem("cedt-plan-v1", JSON.stringify(st)); } catch(e) {}
+};
+(async () => {
+  try {
+    if (!self.claude?.use) return;
+    const [db, user] = await Promise.all([self.claude.use("db"), self.claude.use("user")]);
+    if (!db || !user) return;
+    const id = await user.id(); if (!id) return;
+    const ref = db.doc("data/users/" + id + "/cedt-plan");
+    ref.onSnapshot(snap => {
+      const md = snap.metadata || {};
+      if (md.hasPendingWrites || busy || syncT) return;
+      if (snap.exists) { const d = snap.data() || {}; merge(d); lastSent = norm(d); refresh(); }
+      if (md.fromCache || dbRef) return;
+      dbRef = ref;                                  /* อ่านจากบัญชีได้แล้ว เริ่มบันทึกขึ้นบัญชี */
+      if (shown("v-checklist")) showChecks(ckMonth());
+      if (snapOf() !== lastSent) push();           /* ครั้งแรก: ย้ายติ๊กเดิมจากเบราว์เซอร์นี้ขึ้นบัญชี */
+    }, () => {});
+  } catch(e) {}
+})();
+}
+</script>
+</body>
+</html>
