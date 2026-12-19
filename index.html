@@ -180,6 +180,20 @@ label.ok:has(input:checked){color:var(--ink);font-weight:600}
 .checks label:has(input:checked){background:var(--tint);text-decoration:line-through;color:var(--soft)}
 .checks .chip{text-decoration:none}
 .big{font:700 clamp(44px,8vw,72px)/1 Anuphan,sans-serif;color:var(--pink)}
+.info-yr{margin-bottom:34px}
+.info-yr h2{margin-bottom:12px}
+.info-books{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.info-book{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:14px 16px}
+.info-book h3{font-size:17px;margin:0 0 2px}
+.info-book h3 a{text-decoration:none}
+.info-book .kind{font-size:13px;font-weight:700;color:var(--soft)}
+.info-book ol{margin:10px 0 0;padding-inline-start:22px;display:grid;gap:8px}
+.info-book li span{display:block}
+.info-book .pm{display:inline-block;margin-top:3px;font-size:13px;padding:1px 9px;border-radius:999px;border:1px solid var(--line);text-decoration:none;color:var(--soft)}
+.info-book .pm:hover{border-color:var(--pink);color:var(--ink)}
+.info-note{border-top:1px solid var(--line);padding-top:22px;margin-top:8px}
+.info-note ul{padding-inline-start:20px;display:grid;gap:8px;margin:12px 0}
+.info-src{font-size:14px;color:var(--soft)}
 .links{list-style:none;padding:0;display:grid;gap:10px}
 .links a{display:block;padding:12px 16px;border-radius:14px;border:1px solid var(--line);text-decoration:none;background:var(--card)}
 .links a:hover{border-color:var(--pink)}
@@ -266,6 +280,27 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
         <li><a href="https://www.cp.eng.chula.ac.th/admission/cedt-tcas1">TCAS1 Portfolio CEDT</a></li>
         <li><a href="https://www.cp.eng.chula.ac.th/academic/undergrad/cedt">หลักสูตร CEDT</a></li>
       </ul>
+    </div>
+  </div></div>
+</section>
+
+<!-- ============ ข้อมูลการเรียน ============ -->
+<section class="view" id="v-info" hidden>
+  <div class="band hero"><div class="wrap">
+    <h1>ข้อมูลการเรียน: คณิต ม.4–ม.6 เรียนอะไรบ้าง</h1>
+    <p class="lead">รายชื่อบทจริงจากหนังสือเรียน สสวท. ตามหลักสูตรแกนกลางฯ 2551 (ฉบับปรับปรุง 2560) ที่โรงเรียนใช้ แบ่งเป็นวิชาพื้นฐาน (ทุกสายเรียน) และวิชาเพิ่มเติม (สายวิทย์-คณิต มีปีละ 2 เล่ม) กดชื่อเล่มเพื่อดูคลิปสอนฟรีของ สสวท. ทุกบท</p>
+    <div class="toc mt" id="infoTabs"></div>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <div id="infoGrid"></div>
+    <div class="info-note">
+      <h2>ใช้กับการสอบเข้า CEDT ยังไง</h2>
+      <ul>
+        <li><b>A-Level คณิตศาสตร์ประยุกต์ 1</b> ออกจากเนื้อหาคณิตพื้นฐานและเพิ่มเติม ม.4–ม.6 รวมกัน ควรอ่านตรวจขอบเขตปีล่าสุดจาก <a href="https://www.mytcas.com" target="_blank" rel="noopener">mytcas.com</a></li>
+        <li>วิชาเพิ่มเติมครอบคลุมเนื้อหาพื้นฐานเกือบทั้งหมด และลึกกว่า ถ้าเรียนสายวิทย์-คณิตอยู่แล้ว ให้ยึดเล่มเพิ่มเติมเป็นหลัก</li>
+        <li>ป้าย “แผนเดือน …” บอกว่าบทนั้นอยู่ในแผนเรียน 12 เดือนของเว็บนี้เดือนไหน กดเพื่อไปเรียนได้เลย</li>
+      </ul>
+      <p class="info-src">แหล่งที่มา: <a href="https://proj14.ipst.ac.th/m4-6-math-basic/" target="_blank" rel="noopener">สสวท. คณิตพื้นฐาน ม.4–6</a> · <a href="https://proj14.ipst.ac.th/m4-6-math-adv/" target="_blank" rel="noopener">สสวท. คณิตเพิ่มเติม ม.4–6</a> (ตรวจเมื่อ ธ.ค. 2569) บางโรงเรียนอาจสลับลำดับบทหรือแบ่งเทอมต่างกันเล็กน้อย</p>
     </div>
   </div></div>
 </section>
@@ -943,7 +978,7 @@ const color = k => k === "rev" ? "#8a7a80" : S[k].c;
 const label = k => k === "rev" ? "ทบทวน" : S[k].name;
 
 /* ---------- nav ---------- */
-const views = [["home","หน้าแรก",null],...keys.map(k=>[k,S[k].name,S[k].c]),["bank","คลังโจทย์",null],["checklist","เช็กลิสต์",null]];
+const views = [["home","หน้าแรก",null],...keys.map(k=>[k,S[k].name,S[k].c]),["bank","คลังโจทย์",null],["checklist","เช็กลิสต์",null],["info","ข้อมูลการเรียน",null]];
 $("#nav").innerHTML = views.map(([id,n,c]) => `<a href="#${id}" data-v="${id}">${c?`<i style="--c:${c}"></i>`:""}${n}</a>`).join("");
 const mtabs = (base, m) => `<div class="toc mt">${MS.map(x=>`<a href="#${base}-${x}"${x===m?' aria-current="page"':""}>เดือน ${x}</a>`).join("")}</div>`;
 
@@ -1166,8 +1201,34 @@ const showChecks = m => {
 };
 
 /* routing: #home · #math (เดือนล่าสุดที่เปิด) · #math-2 · #checklist-2 */
+/* ---------- ข้อมูลการเรียน: บทจริงจากหนังสือ สสวท. (proj14.ipst.ac.th) · ตัวเลขท้ายบท = เดือนในแผนนี้ ---------- */
+const IPST = "https://proj14.ipst.ac.th/";
+const INFO = [
+  [4, [["พื้นฐาน","คณิตศาสตร์พื้นฐาน ม.4","m4-6-math-basic/m4-math-basic",[["เซต",[1]],["ตรรกศาสตร์เบื้องต้น",[1]],["หลักการนับเบื้องต้น",[9]],["ความน่าจะเป็น",[9]]]],
+       ["เพิ่มเติม","คณิตศาสตร์เพิ่มเติม ม.4 เล่ม 1","m4-6-math-adv/m4-math-adv-book1",[["เซต",[1]],["ตรรกศาสตร์",[1]],["จำนวนจริง",[2]]]],
+       ["เพิ่มเติม","คณิตศาสตร์เพิ่มเติม ม.4 เล่ม 2","m4-6-math-adv/m4-math-adv-book2",[["ความสัมพันธ์และฟังก์ชัน",[1]],["ฟังก์ชันเอกซ์โพเนนเชียลและฟังก์ชันลอการิทึม",[3]],["เรขาคณิตวิเคราะห์",[5]]]]]],
+  [5, [["พื้นฐาน","คณิตศาสตร์พื้นฐาน ม.5","m4-6-math-basic/m5-math-basic",[["เลขยกกำลัง",[3]],["ฟังก์ชัน",[1]],["ลำดับและอนุกรม",[8]]]],
+       ["เพิ่มเติม","คณิตศาสตร์เพิ่มเติม ม.5 เล่ม 1","m4-6-math-adv/m5-math-adv-book1",[["ฟังก์ชันตรีโกณมิติ",[4,5]],["เมทริกซ์",[6]],["เวกเตอร์",[6]]]],
+       ["เพิ่มเติม","คณิตศาสตร์เพิ่มเติม ม.5 เล่ม 2","m4-6-math-adv/m5-math-adv-book2",[["จำนวนเชิงซ้อน",[7]],["หลักการนับเบื้องต้น",[9]],["ความน่าจะเป็น",[9]]]]]],
+  [6, [["พื้นฐาน","คณิตศาสตร์พื้นฐาน ม.6","m4-6-math-basic/m6-math-basic",[["ความหมายของสถิติศาสตร์และข้อมูล",[10]],["การวิเคราะห์และนำเสนอข้อมูลเชิงคุณภาพ",[10]],["การวิเคราะห์และนำเสนอข้อมูลเชิงปริมาณ",[10]]]],
+       ["เพิ่มเติม","คณิตศาสตร์เพิ่มเติม ม.6 เล่ม 1","m4-6-math-adv/m6-math-adv-book1",[["ลำดับและอนุกรม",[8]],["แคลคูลัสเบื้องต้น",[11]]]],
+       ["เพิ่มเติม","คณิตศาสตร์เพิ่มเติม ม.6 เล่ม 2","m4-6-math-adv/m6-math-adv-book2",[["ความหมายของสถิติศาสตร์และข้อมูล",[10]],["การวิเคราะห์และนำเสนอข้อมูลเชิงคุณภาพ",[10]],["การวิเคราะห์และนำเสนอข้อมูลเชิงปริมาณ",[10]],["ตัวแปรสุ่มและการแจกแจงความน่าจะเป็น",[10]]]]]]
+];
+$("#infoTabs").innerHTML = INFO.map(([g]) => `<a href="#info-m${g}" data-g="${g}">ม.${g}</a>`).join("");
+$("#infoTabs").addEventListener("click", e => { const a = e.target.closest("a[data-g]"); if (!a) return; e.preventDefault(); document.getElementById(`info-m${a.dataset.g}`)?.scrollIntoView({behavior:"smooth",block:"start"}); });
+$("#infoGrid").innerHTML = INFO.map(([g, books]) => `<div class="info-yr" id="info-m${g}"><h2>มัธยมศึกษาปีที่ ${g}</h2><div class="info-books">` +
+  books.map(([kind, name, path, chs]) => `<div class="info-book"><span class="kind">${kind === "พื้นฐาน" ? "วิชาพื้นฐาน · ทุกสาย" : "วิชาเพิ่มเติม · สายวิทย์-คณิต"}</span><h3><a href="${IPST + path}/" target="_blank" rel="noopener">${name}</a></h3><ol>` +
+    chs.map(([t, ms]) => `<li><span>${t}</span>${ms.filter(m => MS.includes(m)).map(m => `<a class="pm" href="#math-${m}">แผนเดือน ${m}</a>`).join(" ")}</li>`).join("") + `</ol></div>`).join("") +
+  `</div></div>`).join("");
+
 const route = () => {
   const h = location.hash.slice(1) || "home";
+  if (h === "info") {
+    document.querySelectorAll(".view").forEach(s => s.hidden = s.id !== "v-info");
+    document.querySelectorAll("#nav a").forEach(a => a.dataset.v === "info" ? a.setAttribute("aria-current","page") : a.removeAttribute("aria-current"));
+    window.scrollTo(0,0);
+    return;
+  }
   const bm = h.match(/^bank(?:-(\w+))?$/);
   if (bm) {
     document.querySelectorAll(".view").forEach(s => s.hidden = s.id !== "v-bank");
