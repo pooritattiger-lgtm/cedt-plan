@@ -1313,13 +1313,13 @@ const route = () => {
   window.scrollTo(0,0);
 };
 addEventListener("hashchange", route);
-/* ---------- ดูคลิปในเว็บ: นับว่า "ดูครบ 100%" เมื่อเล่นจนจบจริงเท่านั้น ปิดก่อนจบหรือกรอข้ามไม่นับ ---------- */
+/* ---------- ดูคลิปในเว็บ: นับว่า "ดูครบ 100%" เมื่อเล่นจนจบจริงเท่านั้น ปิดก่อนจบไม่นับ และกรอไปข้างหน้าไม่ได้จนกว่าจะดูครบ ---------- */
 const paintVids = () => document.querySelectorAll("a.vid[data-yt]").forEach(a => {
   const d = !!st.vw[a.dataset.yt]; a.classList.toggle("done", d);
   a.querySelector("small").innerHTML = d ? `YouTube · <span class="w">✓ ดูครบ 100%</span>` : "YouTube · ดูในเว็บจนจบเพื่อนับว่าดูครบ";
 });
 document.body.insertAdjacentHTML("beforeend", `<div id="ytm" hidden role="dialog" aria-modal="true" aria-labelledby="ytt"><div class="ytbox"><div class="ythead"><span id="ytt"></span><button type="button" id="ytx" aria-label="ปิดคลิป">✕</button></div><div class="ytframe"><div id="ytp"></div></div><div class="ytbar"><div class="meter"><i id="ytbar"></i></div><span id="yts" aria-live="polite"></span></div></div></div>`);
-let ytApi = null, ytPl = null, ytCur = null, ytSeen = 0, ytLast = null, ytTick = null, ytBack = null;
+let ytApi = null, ytPl = null, ytCur = null, ytSeen = 0, ytLast = null, ytTick = null, ytBack = null, ytMax = 0, ytWarn = 0;
 const loadYT = () => ytApi || (ytApi = new Promise((ok, no) => {
   if (window.YT && YT.Player) return ok();
   window.onYouTubeIframeAPIReady = ok;
@@ -1334,32 +1334,42 @@ const ytClose = () => {
 const ytShow = () => {
   if (!ytPl || !ytPl.getDuration || st.vw[ytCur]) return;
   const d = ytPl.getDuration() || 0, p = d ? Math.min(99, Math.floor(ytSeen / d * 100)) : 0;
-  $("#ytbar").style.width = p + "%"; $("#yts").textContent = `ดูไปแล้ว ${p}% · ดูจนจบถึงจะนับว่าดูครบ ปิดก่อนจบจะไม่นับ`;
+  $("#ytbar").style.width = p + "%"; if (Date.now() > ytWarn) $("#yts").textContent = `ดูไปแล้ว ${p}% · ดูจนจบถึงจะนับว่าดูครบ ปิดก่อนจบจะไม่นับ`;
+};
+const ytBlock = () => {                       // กรอไปข้างหน้าเกินจุดที่ดูจริง → ดึงกลับ (ย้อนกลับได้ปกติ)
+  if (!ytPl || !ytPl.getCurrentTime || st.vw[ytCur]) return false;
+  const t = ytPl.getCurrentTime();
+  if (t <= ytMax + 2) return false;
+  ytPl.seekTo(ytMax, true); ytLast = ytMax;
+  ytWarn = Date.now() + 3000; $("#yts").textContent = "⏩ กรอไปข้างหน้าไม่ได้ ต้องดูให้ครบก่อน (ย้อนกลับได้)";
+  return true;
 };
 const ytOpen = async (a) => {
-  const id = a.dataset.yt; ytBack = a; ytCur = id; ytSeen = 0; ytStop();
+  const id = a.dataset.yt; ytBack = a; ytCur = id; ytSeen = 0; ytMax = 0; ytWarn = 0; ytStop();
   $("#ytt").textContent = a.querySelector("span").firstChild.textContent;
   $("#ytbar").style.width = st.vw[id] ? "100%" : "0%";
-  $("#yts").textContent = st.vw[id] ? "✓ ดูครบ 100% แล้ว · ดูซ้ำได้" : "ดูจนจบถึงจะนับว่าดูครบ · ปิดก่อนจบหรือกรอข้ามจะไม่นับ";
+  $("#yts").textContent = st.vw[id] ? "✓ ดูครบ 100% แล้ว · ดูซ้ำและกรอได้" : "ดูจนจบถึงจะนับว่าดูครบ · กรอไปข้างหน้าไม่ได้ ปิดก่อนจบจะไม่นับ";
   $("#ytm").hidden = false; $("#ytx").focus();
   try { await loadYT(); } catch (e) { ytClose(); window.open(a.href, "_blank", "noopener"); return; }
   if (ytCur !== id) return;
   const box = document.createElement("div"); box.id = "ytp"; $("#ytp").replaceWith(box);
   ytPl = new YT.Player("ytp", { videoId: id, playerVars: { autoplay: 1, rel: 0, playsinline: 1 }, events: { onStateChange: e => {
+    if ((e.data === YT.PlayerState.PLAYING || e.data === YT.PlayerState.BUFFERING) && ytBlock()) return;
     if (e.data === YT.PlayerState.PLAYING && !ytTick) {
       ytLast = ytPl.getCurrentTime();
-      ytTick = setInterval(() => {               // นับเฉพาะเวลาที่เล่นจริง: กระโดดเกิน 2.5 วิ (กรอข้าม) ไม่นับ
+      ytTick = setInterval(() => {               // นับเฉพาะเวลาที่เล่นจริง และดึงกลับถ้ากรอไปข้างหน้า
+        if (ytBlock()) return;
         const t = ytPl.getCurrentTime();
         if (ytLast !== null && t > ytLast && t - ytLast < 2.5) ytSeen += t - ytLast;
-        ytLast = t; ytShow();
-      }, 1000);
+        ytLast = t; ytMax = Math.max(ytMax, t); ytShow();
+      }, 500);
     } else if (e.data !== YT.PlayerState.PLAYING) ytStop();
     if (e.data === YT.PlayerState.ENDED && !st.vw[id]) {
       const d = ytPl.getDuration() || 0;
       if (d && ytSeen >= d * 0.9) {
         st.vw[id] = 1; save(); paintVids();
         $("#ytbar").style.width = "100%"; $("#yts").textContent = "✓ ดูครบ 100% บันทึกแล้ว";
-      } else $("#yts").textContent = `จบคลิปแล้ว แต่ดูจริงแค่ ${d ? Math.floor(ytSeen / d * 100) : 0}% (กรอข้ามไป) ยังไม่นับ`;
+      } else { ytPl.seekTo(ytMax, true); ytPl.playVideo(); ytWarn = Date.now() + 3000; $("#yts").textContent = "⏩ กรอไปข้างหน้าไม่ได้ ต้องดูให้ครบก่อน (ย้อนกลับได้)"; }
     }
   } } });
 };
