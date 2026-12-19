@@ -194,6 +194,19 @@ label.ok:has(input:checked){color:var(--ink);font-weight:600}
 .info-note{border-top:1px solid var(--line);padding-top:22px;margin-top:8px}
 .info-note ul{padding-inline-start:20px;display:grid;gap:8px;margin:12px 0}
 .info-src{font-size:14px;color:var(--soft)}
+.info-subj{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
+.info-subj button{min-height:42px;padding:0 18px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.info-subj button[aria-pressed="true"]{border-color:var(--pink);background:var(--pink);color:#fff}
+.tp-tbl{width:100%;border-collapse:collapse;margin:12px 0 6px;font-size:15px}
+.tp-tbl th,.tp-tbl td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:start;vertical-align:top}
+.tp-tbl .n{white-space:nowrap;text-align:end}
+.tp-part{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:14px 16px;margin-top:14px}
+.tp-part h3{margin:0 0 4px;font-size:18px}
+.tp-part .from{margin:6px 0 0}
+.tp-tag{display:inline-block;font-size:13px;font-weight:700;padding:1px 9px;border-radius:999px}
+.tp-tag.y{background:light-dark(#dff3e8,#1d3a2b);color:light-dark(#1d6b46,#8fd9b2)}
+.tp-tag.n{background:light-dark(#fbe1e6,#45202a);color:light-dark(#9c2f55,#f3a6bd)}
+.info-book li.hot span::after{content:" ★";color:var(--pink)}
 .links{list-style:none;padding:0;display:grid;gap:10px}
 .links a{display:block;padding:12px 16px;border-radius:14px;border:1px solid var(--line);text-decoration:none;background:var(--card)}
 .links a:hover{border-color:var(--pink)}
@@ -287,11 +300,13 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
 <!-- ============ ข้อมูลการเรียน ============ -->
 <section class="view" id="v-info" hidden>
   <div class="band hero"><div class="wrap">
-    <h1>ข้อมูลการเรียน: คณิต ม.4–ม.6 เรียนอะไรบ้าง</h1>
-    <p class="lead">รายชื่อบทจริงจากหนังสือเรียน สสวท. ตามหลักสูตรแกนกลางฯ 2551 (ฉบับปรับปรุง 2560) ที่โรงเรียนใช้ แบ่งเป็นวิชาพื้นฐาน (ทุกสายเรียน) และวิชาเพิ่มเติม (สายวิทย์-คณิต มีปีละ 2 เล่ม) กดชื่อเล่มเพื่อดูคลิปสอนฟรีของ สสวท. ทุกบท</p>
+    <h1>ข้อมูลการเรียน ม.4–ม.6</h1>
+    <p class="lead">รายชื่อบทจริงจากหนังสือเรียน สสวท. ตามหลักสูตรแกนกลางฯ 2551 (ฉบับปรับปรุง 2560) ที่โรงเรียนใช้ และโครงสร้างข้อสอบจริงจาก mytcas.com กดชื่อเล่มเพื่อดูคลิปสอนฟรีของ สสวท. ทุกบท</p>
+    <div class="info-subj" role="group" aria-label="เลือกวิชา"><button type="button" data-s="math" aria-pressed="true">คณิตศาสตร์</button><button type="button" data-s="tpat3" aria-pressed="false">TPAT3</button></div>
     <div class="toc mt" id="infoTabs"></div>
   </div></div>
-  <div class="band"><div class="wrap">
+  <div class="band" id="infoTpat3" hidden><div class="wrap" id="infoTpat3Body"></div></div>
+  <div class="band" id="infoMath"><div class="wrap">
     <div id="infoGrid"></div>
     <div class="info-note">
       <h2>ใช้กับการสอบเข้า CEDT ยังไง</h2>
@@ -1220,6 +1235,48 @@ $("#infoGrid").innerHTML = INFO.map(([g, books]) => `<div class="info-yr" id="in
   books.map(([kind, name, path, chs]) => `<div class="info-book"><span class="kind">${kind === "พื้นฐาน" ? "วิชาพื้นฐาน · ทุกสาย" : "วิชาเพิ่มเติม · สายวิทย์-คณิต"}</span><h3><a href="${IPST + path}/" target="_blank" rel="noopener">${name}</a></h3><ol>` +
     chs.map(([t, ms]) => `<li><span>${t}</span>${ms.filter(m => MS.includes(m)).map(m => `<a class="pm" href="#math-${m}">แผนเดือน ${m}</a>`).join(" ")}</li>`).join("") + `</ol></div>`).join("") +
   `</div></div>`).join("");
+
+/* TPAT3: โครงสร้างทางการจาก mytcas.com/blueprint/tpat3-30 · บทจากหนังสือ สสวท. · * = Claude ประเมินว่าเกี่ยวกับส่วนเชิงกลและฟิสิกส์มาก */
+const TP_BOOKS = [
+  [4, [["เพิ่มเติม","ฟิสิกส์ ม.4 เล่ม 1","m4-6-physics/m4-phys-book1",["ธรรมชาติและพัฒนาการทางฟิสิกส์","*การเคลื่อนที่แนวตรง","*แรงและกฎการเคลื่อนที่"]],
+       ["เพิ่มเติม","ฟิสิกส์ ม.4 เล่ม 2","m4-6-physics/m4-phys-book2",["*สมดุลกล","*งานและพลังงาน","*โมเมนตัมและการชน","*การเคลื่อนที่แนวโค้ง"]],
+       ["พื้นฐาน","เทคโนโลยี (การออกแบบและเทคโนโลยี) ม.4","m4-6-dt/m4-dt",["ระบบทางเทคโนโลยีที่ซับซ้อน","การเปลี่ยนแปลงของเทคโนโลยี","ผลกระทบของเทคโนโลยี","วัสดุและเครื่องมือพื้นฐาน","*กลไก ไฟฟ้า และอิเล็กทรอนิกส์","กระบวนการออกแบบเชิงวิศวกรรม","กรณีศึกษาการแก้ปัญหาตามกระบวนการออกแบบเชิงวิศวกรรม"]],
+       ["พื้นฐาน","เทคโนโลยี (วิทยาการคำนวณ) ม.4","m4-6-cs/m4-cs",["แนวคิดเชิงคำนวณ","การแก้ปัญหาและขั้นตอนวิธี","การพัฒนาโครงงาน"]]]],
+  [5, [["เพิ่มเติม","ฟิสิกส์ ม.5 เล่ม 3","m4-6-physics/m5-phys-book3",["การเคลื่อนที่แบบฮาร์มอนิกอย่างง่าย","คลื่น","แสงเชิงคลื่น","แสงเชิงรังสี"]],
+       ["เพิ่มเติม","ฟิสิกส์ ม.5 เล่ม 4","m4-6-physics/m5-phys-book4",["เสียง","ไฟฟ้าสถิต","*ไฟฟ้ากระแส"]],
+       ["พื้นฐาน","เทคโนโลยี (การออกแบบและเทคโนโลยี) ม.5","m4-6-dt/m5-dt",["ความรู้และการคิดเชิงออกแบบเพื่อการแก้ปัญหา","โครงงานกับการแก้ปัญหา","การสร้างประโยชน์จากผลงาน"]],
+       ["พื้นฐาน","เทคโนโลยี (วิทยาการคำนวณ) ม.5","m4-6-cs/m5-cs",["ข้อมูลมีคุณค่า","การเก็บรวบรวมและสำรวจข้อมูล","การวิเคราะห์ข้อมูล","การทำข้อมูลให้เป็นภาพ"]]]],
+  [6, [["เพิ่มเติม","ฟิสิกส์ ม.6 เล่ม 5","m4-6-physics/m6-phys-book5",["*แม่เหล็กและไฟฟ้า","ความร้อนและแก๊ส","*ของแข็งและของไหล"]],
+       ["เพิ่มเติม","ฟิสิกส์ ม.6 เล่ม 6","m4-6-physics/m6-phys-book6",["คลื่นแม่เหล็กไฟฟ้า","ฟิสิกส์อะตอม","ฟิสิกส์นิวเคลียร์และฟิสิกส์อนุภาค"]],
+       ["พื้นฐาน","เทคโนโลยี (วิทยาการคำนวณ) ม.6","m4-6-cs/m6-cs",["การแบ่งปันข้อมูล","ปัญญาประดิษฐ์","พลเมืองดิจิทัล","อาชีพในยุคดิจิทัล"]]]]
+];
+const TP_PARTS = [
+  ["ส่วนที่ 1 · ด้านตัวเลข","15 ข้อ",false,"หาตัวเลขถัดไปของอนุกรม ตารางตัวเลข ไม่มีบทตรงในหลักสูตร","ทักษะจากคณิต: ลำดับและอนุกรม (พื้นฐาน ม.5 / เพิ่มเติม ม.6) คิดเลขเร็ว ร้อยละ อัตราส่วน"],
+  ["ส่วนที่ 1 · ด้านมิติสัมพันธ์","15 ข้อ",false,"นับลูกบาศก์จากภาพด้านบน-หน้า-ข้าง พับกระดาษเจาะรู ไม่มีบทตรงในหลักสูตร","ต่อยอดจากเรขาคณิตและภาพฉายตอน ม.ต้น ฝึกจากโจทย์โดยตรงได้ผลที่สุด"],
+  ["ส่วนที่ 1 · ด้านเชิงกลและด้านฟิสิกส์","15 ข้อ",true,"เฟือง คาน รอก แรง สมดุล การเคลื่อนที่ งานและพลังงาน ไฟฟ้า ของไหล","ฟิสิกส์เพิ่มเติม ม.4–ม.6 (บทที่มี ★ ด้านล่าง) และบท “กลไก ไฟฟ้า และอิเล็กทรอนิกส์” ในเทคโนโลยี ม.4"],
+  ["ส่วนที่ 2 · ความคิดเชิงวิทยาศาสตร์ เทคโนโลยี และวิศวกรรมศาสตร์","15 ข้อ",true,"คิดแบบนักวิทย์และวิศวกร ตั้งสมมติฐาน ออกแบบแก้ปัญหา อ่านข้อมูล","เทคโนโลยี (การออกแบบและเทคโนโลยี) ม.4–ม.5 และวิทยาการคำนวณ ม.4–ม.6"],
+  ["ส่วนที่ 2 · ความสนใจข่าวสารด้านวิทยาศาสตร์ เทคโนโลยี และวิศวกรรมศาสตร์","10 ข้อ",false,"วัดว่าติดตามข่าวและความรู้วิทย์-เทคแค่ไหน ไม่มีบทในหลักสูตร","อ่านข่าววิทยาศาสตร์และเทคโนโลยีสม่ำเสมอ เช่น AI พลังงาน อวกาศ นวัตกรรมไทย"]
+];
+$("#infoTpat3Body").innerHTML = `<h2>TPAT3 สอบอะไร (โครงสร้างทางการ)</h2>
+<table class="tp-tbl"><thead><tr><th>ส่วน</th><th class="n">ข้อ</th><th class="n">คะแนน</th></tr></thead><tbody>
+<tr><td>ส่วนที่ 1 ความถนัด: ตัวเลข 15 · มิติสัมพันธ์ 15 · เชิงกลและฟิสิกส์ 15</td><td class="n">45</td><td class="n">60</td></tr>
+<tr><td>ส่วนที่ 2 ความคิดเชิงวิทย์-เทค-วิศวะ 15 · ความสนใจข่าวสาร 10</td><td class="n">25</td><td class="n">40</td></tr>
+<tr><th>รวม (ปรนัย 5 ตัวเลือก · 180 นาที)</th><th class="n">70</th><th class="n">100</th></tr></tbody></table>
+<p class="info-src">ที่มา: <a href="https://www.mytcas.com/blueprint/tpat3-30/" target="_blank" rel="noopener">mytcas.com · TPAT3 30</a> (ตรวจเมื่อ ธ.ค. 2569) ปีที่สอบจริงให้ตรวจซ้ำ</p>
+<h2 style="margin-top:28px">แต่ละส่วนมาจากวิชาอะไรใน ม.4–ม.6</h2>
+<p>TPAT3 เป็นข้อสอบ “ความถนัด” ไม่ได้ออกตามบทเรียนตรงๆ แต่บางส่วนความรู้ในโรงเรียนช่วยได้มาก</p>
+${TP_PARTS.map(([t,n,inSchool,what,from]) => `<div class="tp-part"><h3>${t} <small style="font-weight:400;color:var(--soft)">${n}</small></h3><span class="tp-tag ${inSchool?"y":"n"}">${inSchool?"มีในหลักสูตร ม.4–ม.6":"ไม่ได้มาจากบทเรียนโดยตรง"}</span><p class="from"><b>ออกแนวไหน:</b> ${what}</p><p class="from"><b>เรียนจากไหน:</b> ${from}</p></div>`).join("")}
+<h2 style="margin-top:28px">บทเรียน ม.4–ม.6 ที่เกี่ยวกับ TPAT3</h2>
+<p class="info-src">★ = บทที่ Claude ประเมินว่าเกี่ยวกับส่วนเชิงกลและฟิสิกส์มาก ควรอ่านก่อน</p>
+${TP_BOOKS.map(([g, books]) => `<div class="info-yr"><h3 style="font-size:20px">มัธยมศึกษาปีที่ ${g}</h3><div class="info-books">` + books.map(([kind,name,path,chs]) => `<div class="info-book"><span class="kind">${kind === "พื้นฐาน" ? "วิชาพื้นฐาน · ทุกสาย" : "วิชาเพิ่มเติม · สายวิทย์-คณิต"}</span><h3><a href="${IPST + path}/" target="_blank" rel="noopener">${name}</a></h3><ol>` + chs.map(c => `<li${c[0]==="*"?' class="hot"':""}><span>${c.replace(/^\*/,"")}</span></li>`).join("") + `</ol></div>`).join("") + `</div></div>`).join("")}
+<div class="info-note"><p>ในแผน 12 เดือนของเว็บนี้ TPAT3 มีบทเรียนทุกเดือน <a href="#tpat3-1">เริ่มที่ TPAT3 เดือน 1</a> และฝึกโจทย์เพิ่มได้ที่ <a href="#bank-tpat3">คลังโจทย์ TPAT3</a></p>
+<p class="info-src">แหล่งที่มา: <a href="https://proj14.ipst.ac.th/m4-6-physics/" target="_blank" rel="noopener">สสวท. ฟิสิกส์ ม.4–6</a> · <a href="https://proj14.ipst.ac.th/m4-6-dt/" target="_blank" rel="noopener">สสวท. การออกแบบและเทคโนโลยี</a> · <a href="https://proj14.ipst.ac.th/m4-6-cs/" target="_blank" rel="noopener">สสวท. วิทยาการคำนวณ</a></p></div>`;
+document.querySelector(".info-subj").addEventListener("click", e => {
+  const b = e.target.closest("button[data-s]"); if (!b) return;
+  document.querySelectorAll(".info-subj button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+  const tp = b.dataset.s === "tpat3";
+  $("#infoTpat3").hidden = !tp; $("#infoMath").hidden = tp; $("#infoTabs").style.display = tp ? "none" : "";
+});
 
 const route = () => {
   const h = location.hash.slice(1) || "home";
